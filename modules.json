@@ -1,0 +1,493 @@
+[
+  {
+    "id": "dcy",
+    "requires": [],
+    "source": [
+      "src/BuildFlag.java",
+      "src/Dcy91Injector.java"
+    ],
+    "external_java": 44
+  },
+  {
+    "id": "dcy-daynight",
+    "requires": [
+      "dcy"
+    ],
+    "source": [],
+    "external_java": 2
+  },
+  {
+    "id": "dcy-acc",
+    "requires": [
+      "dcy-daynight"
+    ],
+    "source": [],
+    "external_java": 2
+  },
+  {
+    "id": "dcy-energy-isl",
+    "requires": [
+      "dcy-acc"
+    ],
+    "source": [],
+    "external_java": 6
+  },
+  {
+    "id": "dcy-car-audio",
+    "requires": [
+      "dcy-energy-isl"
+    ],
+    "source": [],
+    "external_java": 1
+  },
+  {
+    "id": "dcy-dr-core",
+    "requires": [
+      "dcy-energy-isl"
+    ],
+    "source": [],
+    "external_java": 3
+  },
+  {
+    "id": "dcy-immersive",
+    "requires": [
+      "dcy-dr-core"
+    ],
+    "source": [],
+    "external_java": 2
+  },
+  {
+    "id": "panel-final",
+    "requires": [],
+    "source": [],
+    "external_java": 0
+  },
+  {
+    "id": "legacy-frame",
+    "requires": [],
+    "source": [],
+    "external_java": 0
+  },
+  {
+    "id": "legacy-scale",
+    "requires": [],
+    "source": [],
+    "external_java": 0
+  },
+  {
+    "id": "render",
+    "requires": [
+      "legacy-frame",
+      "legacy-scale"
+    ],
+    "source": [],
+    "external_java": 0
+  },
+  {
+    "id": "lights",
+    "requires": [],
+    "source": [],
+    "external_java": 0
+  },
+  {
+    "id": "fonts",
+    "requires": [],
+    "source": [],
+    "external_java": 0
+  },
+  {
+    "id": "icons",
+    "requires": [],
+    "source": [],
+    "external_java": 0
+  },
+  {
+    "id": "projconfig",
+    "requires": [],
+    "source": [],
+    "external_java": 0
+  },
+  {
+    "id": "ehpconfig",
+    "requires": [],
+    "source": [],
+    "external_java": 0
+  },
+  {
+    "id": "perfconfig",
+    "requires": [],
+    "source": [],
+    "external_java": 0
+  },
+  {
+    "id": "reiff",
+    "requires": [],
+    "source": [],
+    "external_java": 0
+  },
+  {
+    "id": "gbl",
+    "requires": [],
+    "source": [],
+    "external_java": 0
+  },
+  {
+    "id": "gbl-lane-tl",
+    "requires": [
+      "gbl"
+    ],
+    "source": [],
+    "external_java": 0
+  },
+  {
+    "id": "gbl-viewport",
+    "requires": [
+      "gbl"
+    ],
+    "source": [],
+    "external_java": 0
+  },
+  {
+    "id": "gbl-nosky",
+    "requires": [
+      "gbl"
+    ],
+    "source": [],
+    "external_java": 0
+  },
+  {
+    "id": "gbl-format-compact",
+    "requires": [
+      "gbl"
+    ],
+    "source": [],
+    "external_java": 0
+  },
+  {
+    "id": "ui",
+    "requires": [],
+    "source": [],
+    "external_java": 0
+  },
+  {
+    "id": "ui-no-hello",
+    "requires": [
+      "ui"
+    ],
+    "source": [],
+    "external_java": 0
+  },
+  {
+    "id": "screen",
+    "requires": [],
+    "source": [],
+    "external_java": 0
+  },
+  {
+    "id": "widget",
+    "requires": [
+      "screen"
+    ],
+    "source": [],
+    "external_java": 0
+  },
+  {
+    "id": "fc",
+    "requires": [],
+    "source": [],
+    "external_java": 0
+  },
+  {
+    "id": "fc-position",
+    "requires": [
+      "fc"
+    ],
+    "source": [],
+    "external_java": 0
+  },
+  {
+    "id": "fc-voice",
+    "requires": [
+      "fc"
+    ],
+    "source": [],
+    "external_java": 0
+  },
+  {
+    "id": "fc-cruise",
+    "requires": [
+      "fc"
+    ],
+    "source": [],
+    "external_java": 0
+  },
+  {
+    "id": "fc-display",
+    "requires": [
+      "fc"
+    ],
+    "source": [],
+    "external_java": 0
+  },
+  {
+    "id": "fc-bg",
+    "requires": [
+      "fc"
+    ],
+    "source": [],
+    "external_java": 0
+  },
+  {
+    "id": "fc-cruise-lights",
+    "requires": [
+      "fc"
+    ],
+    "source": [],
+    "external_java": 0
+  },
+  {
+    "id": "fc-startup",
+    "requires": [
+      "fc"
+    ],
+    "source": [],
+    "external_java": 0
+  },
+  {
+    "id": "fc-home",
+    "requires": [
+      "fc"
+    ],
+    "source": [],
+    "external_java": 0
+  },
+  {
+    "id": "fc-oem-id",
+    "requires": [
+      "fc"
+    ],
+    "source": [],
+    "external_java": 0
+  },
+  {
+    "id": "fc-account",
+    "requires": [
+      "fc"
+    ],
+    "source": [],
+    "external_java": 0
+  },
+  {
+    "id": "fc-vehicle-io",
+    "requires": [
+      "fc"
+    ],
+    "source": [],
+    "external_java": 0
+  },
+  {
+    "id": "fc-render-fx",
+    "requires": [
+      "fc"
+    ],
+    "source": [],
+    "external_java": 0
+  },
+  {
+    "id": "fc-ui-extras",
+    "requires": [
+      "fc"
+    ],
+    "source": [],
+    "external_java": 0
+  },
+  {
+    "id": "fc-misc-oem",
+    "requires": [
+      "fc"
+    ],
+    "source": [],
+    "external_java": 0
+  },
+  {
+    "id": "fc-format-legacy",
+    "requires": [
+      "fc"
+    ],
+    "source": [],
+    "external_java": 0
+  },
+  {
+    "id": "notification",
+    "requires": [
+      "fc"
+    ],
+    "source": [],
+    "external_java": 0
+  },
+  {
+    "id": "dr-listen",
+    "requires": [
+      "dcy-immersive"
+    ],
+    "source": [],
+    "external_java": 1
+  },
+  {
+    "id": "fusion",
+    "requires": [
+      "fc-position",
+      "dr-listen"
+    ],
+    "source": [],
+    "external_java": 0
+  },
+  {
+    "id": "dr-feedback",
+    "requires": [
+      "dr-listen"
+    ],
+    "source": [],
+    "external_java": 1
+  },
+  {
+    "id": "audio-focus",
+    "requires": [
+      "dcy-car-audio"
+    ],
+    "source": [],
+    "external_java": 1
+  },
+  {
+    "id": "audio-release",
+    "requires": [
+      "audio-focus"
+    ],
+    "source": [],
+    "external_java": 1
+  },
+  {
+    "id": "host",
+    "requires": [],
+    "source": [],
+    "external_java": 0
+  },
+  {
+    "id": "oem",
+    "requires": [
+      "dcy-immersive",
+      "fc"
+    ],
+    "source": [
+      "src/BuildFlag.java"
+    ],
+    "external_java": 0
+  },
+  {
+    "id": "pitch",
+    "requires": [
+      "screen"
+    ],
+    "source": [],
+    "external_java": 0
+  },
+  {
+    "id": "progress",
+    "requires": [
+      "panel-final"
+    ],
+    "source": [],
+    "external_java": 0
+  },
+  {
+    "id": "volume",
+    "requires": [
+      "fc-voice"
+    ],
+    "source": [],
+    "external_java": 0
+  },
+  {
+    "id": "acc-xui",
+    "requires": [
+      "dcy-acc"
+    ],
+    "source": [],
+    "external_java": 1
+  },
+  {
+    "id": "acc-sdk",
+    "requires": [
+      "dcy-acc"
+    ],
+    "source": [],
+    "external_java": 1
+  },
+  {
+    "id": "daynight",
+    "requires": [
+      "dcy-daynight"
+    ],
+    "source": [],
+    "external_java": 1
+  },
+  {
+    "id": "dcy-map-route",
+    "requires": [
+      "oem",
+      "dr-feedback"
+    ],
+    "source": [
+      "src/Map5Route.java"
+    ],
+    "external_java": 6
+  },
+  {
+    "id": "dcy-map-volume",
+    "requires": [
+      "dcy-map-route"
+    ],
+    "source": [
+      "src/Map6Volume.java",
+      "src/Dcy91Injector.java"
+    ],
+    "external_java": 0
+  },
+  {
+    "id": "dcy-acc-observe",
+    "requires": [
+      "dcy-immersive",
+      "acc-xui",
+      "acc-sdk"
+    ],
+    "source": [
+      "src/AccObserve.java"
+    ],
+    "external_java": 1
+  },
+  {
+    "id": "dcy-acc-forward",
+    "requires": [
+      "dcy-acc-observe",
+      "dcy-map-route",
+      "audio-release"
+    ],
+    "source": [
+      "src/AccPower.java",
+      "src/AccObserve.java"
+    ],
+    "external_java": 2
+  },
+  {
+    "id": "dcy-speed-text",
+    "requires": [
+      "dcy-acc-forward",
+      "fusion"
+    ],
+    "source": [
+      "src/DcySpeed.java",
+      "lib/speed_text.py"
+    ],
+    "external_java": 1
+  }
+]
