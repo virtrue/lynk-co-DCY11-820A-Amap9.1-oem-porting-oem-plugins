@@ -3,4 +3,5 @@
 *.py text eol=lf
 *.json text eol=lf
 vendor/** binary
+plugins/naviservice-v4.1.apk binary
 patches/** -text -whitespace

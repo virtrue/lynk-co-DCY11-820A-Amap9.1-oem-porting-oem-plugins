@@ -7,6 +7,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+COMPANION = "plugins/naviservice-v4.1.apk"
 FILES = {
     ".gitattributes", ".gitignore", ".github/workflows/test.yml", "README.md",
     "CONTRIBUTING.md", "NOTICE.md", "LICENSE", "build.py", "requirements.txt",
@@ -28,7 +29,7 @@ def audit(name, mode, data, sources=(), approved=None):
     if approved and name in approved:
         if sha256(data).hexdigest() != approved[name]:
             return "unapproved content"
-        if name.startswith("vendor/"):
+        if name.startswith("vendor/") or name == COMPANION:
             return None
         if not data.startswith(b"diff --git a/original b/original\n"):
             return "unrecognized patch"
@@ -71,6 +72,10 @@ def main():
         approved.update({e["file"]: e["sha256"] for e in items})
     if len(approved) != 25 or len(sources) != 60:
         sys.exit("invalid source or component count")
+    companion = lock["companion"]
+    if companion["file"] != COMPANION or companion["targetPackage"] != lock["package"]:
+        sys.exit("unexpected companion APK or map package")
+    approved[COMPANION] = companion["sha256"]
     required = sources | set(approved) | {"LICENSE", "NOTICE.md", "build.py", "lib/speed_text.py"}
     errors = []
     for entry in entries:
@@ -84,7 +89,7 @@ def main():
     errors.extend("missing: " + path for path in sorted(required))
     if errors:
         sys.exit("\n".join(errors))
-    print(f"PASS {len(entries)} indexed files: paths, modes, sources, vendor and patch hashes")
+    print(f"PASS {len(entries)} indexed files: paths, modes, sources, vendor, companion and patch hashes")
 
 
 if __name__ == "__main__":

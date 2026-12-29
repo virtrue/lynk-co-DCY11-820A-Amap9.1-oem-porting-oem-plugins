@@ -5,6 +5,16 @@
   "versionName": "9.1.0.600087.0.9.69.原厂启动器",
   "versionCode": 25000001,
   "package": "com.autonavi.amapautp.yh",
+  "companion": {
+    "file": "plugins/naviservice-v4.1.apk",
+    "version": "4.1",
+    "package": "ecarx.naviservice",
+    "versionName": ".debug",
+    "versionCode": 1000,
+    "targetPackage": "com.autonavi.amapautp.yh",
+    "bytes": 13589108,
+    "sha256": "2a81c25e6a7d81ef1e96eb28475e0f68f820aa5dc32d0a90376cc892d1aa0dfb"
+  },
   "official": "2418635818cd3e3294cfaa66a1fcb2d94d3a903dee81956e399a960e67f07d9f",
   "inputs": {
     "android-28.jar": "cf4aed5e458deb48ddc0ca92fc25156e6f478d9d5c1d948cdd1817a67ee11b32",

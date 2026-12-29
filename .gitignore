@@ -22,6 +22,9 @@
 __pycache__/
 *.pyc
 *.apk*
+!/plugins/
+/plugins/*
+!/plugins/naviservice-v4.1.apk
 *.aar
 *.class
 *.dex

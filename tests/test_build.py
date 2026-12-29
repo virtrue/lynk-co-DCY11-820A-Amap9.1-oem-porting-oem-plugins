@@ -5,7 +5,7 @@ import unittest
 from zipfile import ZipFile, ZipInfo
 
 import build
-from tools.check_public import audit
+from tools.check_public import COMPANION, audit
 from tools.fetch_tools import fetch
 from tools.make_patch import difference
 
@@ -29,6 +29,20 @@ class Guards(unittest.TestCase):
         self.plan[0]["requires"] = [self.plan[-1]["id"]]
         with self.assertRaisesRegex(ValueError, "dependency"):
             build.validate(self.lock, self.plan)
+
+    def test_companion(self):
+        plugin = self.lock["companion"]
+        self.assertEqual(plugin["file"], COMPANION)
+        self.assertEqual(plugin["targetPackage"], self.lock["package"])
+        self.assertEqual(plugin["package"], "ecarx.naviservice")
+        path = build.ROOT / COMPANION
+        self.assertEqual(path.stat().st_size, plugin["bytes"])
+        self.assertEqual(build.digest(path), plugin["sha256"])
+        approved = {COMPANION: plugin["sha256"]}
+        self.assertIsNotNone(audit(COMPANION, "100644", b"changed", approved=approved))
+        self.assertIsNotNone(audit("plugins/other.apk", "100644", b"extra", approved=approved))
+        for group in ("inputs", "vendor", "patches", "generated"):
+            self.assertNotIn(COMPANION, self.lock[group])
 
     def test_version(self):
         self.lock["version"] += "-test"
