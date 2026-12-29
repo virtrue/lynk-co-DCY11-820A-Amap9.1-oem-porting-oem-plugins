@@ -1,0 +1,12 @@
+diff --git a/original b/original
+index 42c6236..8dbbbb8 100644
+--- a/original
++++ b/original
+@@ -1,6 +1,6 @@
+ {
+     "module": "autoperf", 
+-    "open": 1, 
++    "open": 0, 
+     "type": {
+         "static": 1, 
+         "app": 1, 

@@ -1,46 +1,68 @@
-# 0.9.69 构建复现
+# 官方资源组合：合并前复现
 
 ## 版本边界
 
 | 项目 | 值 |
 |---|---|
 | 车型 | DCY11，原厂启动器 A |
-| 版本名 | `9.1.0.600087.0.9.69.原厂启动器` |
+| 对照清单中的版本名 | `9.1.0.600087.0.9.69.原厂启动器` |
 | Android 版本码 | `25000001` |
 | 官方输入 SHA-256 | `2418635818cd3e3294cfaa66a1fcb2d94d3a903dee81956e399a960e67f07d9f` |
-| 未签名 APK | 136,022,260 字节，SHA-256 `d4514700ab8d759131ba00583eeb523d8b10a00e0405d72759ce598275f208e2` |
+| 合并前未签名验证文件 | 141,791,194 字节，SHA-256 `18bdface194168d8e8b95480622452328680cbba23f11fa2934dd19b7bb5fbab` |
 
-目标是逐字节还原未签名归档。1,687 个成员中，1,652 个直接读取自官方包，33 个来自本地组件，2 个现场生成。封装时使用锁定的 ZIP 成员顺序、时间、属性和压缩方式。结果必须与[版本清单](../release.json)相符，已有输出文件不会被覆盖。
+`stage=pre-merge`。此分支保留对照版本的应用清单，专门核验资源切换。原 `v0.9.69` 包含旧资源，摘要与本表不同。本分支没有纳入待验的音频改动，也没有生成新版本号。
 
-## 只使用官方 APK
+验证文件含 1,692 个成员：1,665 个直接读取自官方包，14 个来自仓库中的成品，11 个应用单向补丁，2 个现场生成。用户需要提供的唯一应用输入为表中指定的官方 APK。编译工具可独立下载。`build.py` 全程离线。
 
-使用单独的 Python 环境，按 [requirements.txt](../requirements.txt) 准备依赖。完整构建也使用这组依赖。以下例子把所有输入和输出放在仓库外。工具只读本地文件。
+## 环境
+
+核验环境：Windows x64、CPython 3.12.10、zlib 1.3.1、Temurin JDK 17.0.20.1、Git 2.29 或以上。`JAVA_HOME` 或 `PATH` 提供 JDK。不同编译器和压缩库版本可能影响字节一致性。请在独立 Python 环境的仓库根目录运行：
 
 ```sh
 python -m pip install -r requirements.txt
+python -B tools/fetch_tools.py --inputs ../inputs
+python -B build.py check --official ../official.apk --inputs ../inputs
 python -B build.py verify-speed --official ../official.apk
 ```
 
-期望 `libautonavi.so` 的 SHA-256 为 `9eacbc6bd2c5761ec8d16ed2f08150fe2796e55fb3a96ac7793cbe080526bee1`。该操作不写出原生库或 APK。
+前两步需要联网，已有依赖时可跳过。`fetch_tools.py` 只读取下列两个 Maven 地址，按[版本清单](../release.json)核对 SHA-256，遇到同名异版文件即停止。离线时可将同一构件按表中名称放入 `../inputs`。`check` 验证官方包、编译库、成品及补丁；`verify-speed` 仅需官方 APK 和 [Python 依赖](../requirements.txt)，在内存中核验车速显示库。
 
-## 使用授权组件复现整包
-
-基准环境为 Windows x64，CPython 3.12.10、zlib 1.3.1、Temurin JDK 17.0.20.1、D8 9.5.28。不同 JDK、压缩库或工具构建可能改变字节。先检查输入摘要，不能用同名的其他版本替换。
-
-| 依赖目录中的文件 | 用途 |
+| 文件 | 构件来源 |
 |---|---|
-| `android-28.jar` | 固定的 Android API 28 编译库，构建标识 `PKR1.180725.002` |
-| `r8.jar` | D8 编译器，目标最低 API 24 |
-| `vehicle.zip` | 10 份外部车型 Java 源码、43 份仅编译接口桩；与仓库内 7 份 Java 文件一起编译 |
-| `components.zip` | `layout.json` 和 33 个外部成品。包括已适配的宿主、配置、仪表及渲染资源、轮次库和两个车型接口 JAR |
+| `android-28.jar` | [Maven Central：org.robolectric:android-all:9-robolectric-4913185-2](https://repo.maven.apache.org/maven2/org/robolectric/android-all/9-robolectric-4913185-2/android-all-9-robolectric-4913185-2.jar) |
+| `r8.jar` | [Google Maven：com.android.tools:r8:9.5.28](https://dl.google.com/dl/android/maven2/com/android/tools/r8/9.5.28/r8-9.5.28.jar)，使用 D8，最低 API 24 |
 
-后两个压缩包由维护者在授权环境中单独准备。它们不随仓库提供，官方 9.1 原件也不包含这些完整材料。没有合法来源时请只运行前面的独立测试和车速库核验。编译输入和接口 JAR 必须来自可信来源。
+## 完整核验
 
 ```sh
-python -B build.py check --official ../official.apk --inputs ../inputs
-python -B build.py build --official ../official.apk --inputs ../inputs --out ../out/0.9.69-unsigned.apk
+python -B build.py build --official ../official.apk --inputs ../inputs
 ```
 
-`check` 核对五份文件的 SHA-256。`build` 再次核对输入并编译 17 份车型源码，在主机上运行 103 项测试，生成 `classes4.dex` 和车速显示库；校验每个外部组件、成员集合、CRC、顺序和整包 SHA-256。完整构建运行的测试使用实际编译结果及 SDK 接口，公开测试使用最小模拟接口。模拟代码不会被打入 APK。
+构建时重新校验输入，在临时目录中用 Git 应用 11 份补丁并核对输出。`javac` 分开编译 43 份桩和 17 份应用源码；测试使用编译后的类及车机 SDK，单独的 `test` 命令使用最小模拟接口。103 项主机测试通过后生成 `classes4.dex`，再从官方原件生成 `libautonavi.so`。编译桩和测试代码均不进入应用。
 
-构建过程不请求密钥。使用另一证书重新签名会改变整包摘要、更新兼容性和部分平台权限。此版本的实际授权和实车行为不能从文件一致性推断。
+封装使用锁定的 ZIP 顺序、时间、属性和压缩方式。逐项检查输入、编译成员、CRC、顺序和整包 SHA-256。默认只在临时目录核验。需要独立检查时，可以明确保留未签名的 ZIP；已有文件不会被覆盖：
+
+```sh
+python -B build.py build --official ../official.apk --inputs ../inputs --out ../out/stock.unsigned.zip
+python -B build.py verify-stock ../out/stock.unsigned.zip
+```
+
+## 后续合并检查
+
+`verify-stock` 可单独检查本地 ZIP 或 APK，要求下列 13 项各出现一次，且与指定官方原件逐字节相符。它只检查这组资源，不能代替整包验证。
+
+| 资源组 | 具体成员与回归场景 |
+|---|---|
+| 渲染与提示 | `libGFrame.so`、`libhsl.so`、`libcmb_Common.so`、`libcmb_MainPackage.so`。检查仪表加载、红色边框、超速提示分级、播报。 |
+| 字体 | `libcmb_font_cn.so` 及 `AmapNumber-Bold.ttf`、`Oswald-Regular.ttf`、`Roboto-Bold.ttf`、`Roboto-Regular.ttf`、`icomoon.ttf`。检查中文、数字、图标。 |
+| 图片 | `nvzhongyin.png` 及小窗关闭按钮 `normal`、`pressed` 两态。检查头像、触控区和按压反馈。 |
+
+`libCommon.so` 对应路口进度补丁，与 `libcmb_Common.so` 的公共资源用途不同。保留前者的适配。构建成品与补丁的范围见 [NOTICE](../NOTICE.md)。维护单个已授权补丁时，在仓库外生成并复核，再更新对应摘要：
+
+```sh
+python -B tools/make_patch.py ../official.apk assets/ProjConfig.json ../updated.json ../new.patch
+```
+
+## 签名边界
+
+归档对照包的证书 DER SHA-256 为 `c8a2e9bccf597c2fb6dc66bee293fc13f2fc47ec77bc6b2b0d52c11f51192ab8`，与 [AOSP platform 测试证书](https://android.googlesource.com/platform/build/+/refs/tags/android-9.0.0_r1/target/product/security/platform.x509.pem)一致。可用 Android SDK 的 `apksigner verify --verbose --print-certs` 检查本地归档。公开测试证书无法证明发布者身份，详见 [Android 签名说明](https://source.android.com/docs/core/ota/sign_builds)。此分支不读取签名私钥、不签名、不安装。正式合并后还需分别核验签名、对齐、平台授权和实际车机行为。

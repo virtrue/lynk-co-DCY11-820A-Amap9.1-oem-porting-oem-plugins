@@ -1,0 +1,102 @@
+diff --git a/original b/original
+index e6091c0..1f49c67 100644
+--- a/original
++++ b/original
+@@ -1,12 +1,12 @@
+ {
+   "nvwa_config_1_high": {
+     "eagleeye_fps_ctrl": {
+-      "enable": 1, 
++      "enable": 1,
+       "fps": 2
+     },
+     "build_animation": {
+       "duration": 330,
+-      "enable": 1,
++      "enable": 0,
+       "map_state": [
+         {
+           "mode": 0,
+@@ -67,7 +67,7 @@
+       "buildRaiseIn2D": false,
+       "buildSidelineType": 0,
+       "buildingPlanarShadow": false,
+-      "buildingReflection": true,
++      "buildingReflection": false,
+       "buildingType": 1,
+       "dynamicSky": false,
+       "earth_on": false,
+@@ -123,14 +123,14 @@
+     ],
+     "level_scale": {
+       "mode": 1,
+-      "onoff": true
++      "onoff": false
+     },
+     "light": {
+-      "enable_light": 1
++      "enable_light": 0
+     },
+     "poi_collide_with_building": [
+       {
+-        "is_open": 1,
++        "is_open": 0,
+         "mapmode": 0,
+         "mapstate": 0
+       },
+@@ -167,7 +167,7 @@
+       "min_height_scale": 0.5,
+       "night_2d_color_scale": 0.8,
+       "night_3d_color_scale": 1,
+-      "onoff": 1,
++      "onoff": 0,
+       "pitch_range": 15
+     },
+     "senior_indoor": {
+@@ -216,15 +216,15 @@
+       }
+     },
+     "ssao": {
+-      "enable_ssao": true
++      "enable_ssao": false
+     },
+     "dem": false
+   },
+   "nvwa_config_1_middle": {
+     "eagleeye_fps_ctrl": {
+-      "enable": 1, 
++      "enable": 1,
+       "fps": 2
+-    }, 
++    },
+     "build_animation": {
+       "duration": 330,
+       "enable": 0,
+@@ -443,9 +443,9 @@
+   },
+   "nvwa_config_1_low": {
+     "eagleeye_fps_ctrl": {
+-      "enable": 1, 
++      "enable": 1,
+       "fps": 2
+-    }, 
++    },
+     "build_animation": {
+       "duration": 330,
+       "enable": 0,
+@@ -771,12 +771,12 @@
+     },
+     "performance": {
+       "fps": 50,
+-      "2d_raise_building": true,
++      "2d_raise_building": false,
+       "poi_depth_culling": true,
+-      "building_animation": true,
++      "building_animation": false,
+       "building_corner": true,
+       "quad_tree": true,
+-      "tree_animation": true
++      "tree_animation": false
+     },
+     "treeDisplayConfig": [
+       {

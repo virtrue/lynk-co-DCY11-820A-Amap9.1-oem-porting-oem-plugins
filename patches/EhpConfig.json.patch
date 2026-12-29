@@ -1,0 +1,15 @@
+diff --git a/original b/original
+index c79664c..0a9537d 100644
+--- a/original
++++ b/original
+@@ -11,8 +11,8 @@
+         "trace" : {
+             "enabled" : true,
+             "minLevel" : "error",
+-            "kpi" : true,
+-            "fileEnabled" : true,
++            "kpi" : false,
++            "fileEnabled" : false,
+             "fileName" : "ehp-trace"
+         }
+     },

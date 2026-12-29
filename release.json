@@ -1,5 +1,6 @@
 {
-  "schema": 1,
+  "schema": 2,
+  "stage": "pre-merge",
   "version": "0.9.69",
   "versionName": "9.1.0.600087.0.9.69.原厂启动器",
   "versionCode": 25000001,
@@ -7,51 +8,769 @@
   "official": "2418635818cd3e3294cfaa66a1fcb2d94d3a903dee81956e399a960e67f07d9f",
   "inputs": {
     "android-28.jar": "cf4aed5e458deb48ddc0ca92fc25156e6f478d9d5c1d948cdd1817a67ee11b32",
-    "components.zip": "6d3007be5ad72c44aef84c87ee58a61bbabf980acf5de7cdd1460277f380c3a1",
-    "r8.jar": "38a9ffaaebbd17d1514e3ecbff5a85b989bb13c551b9e224c7409514eea84ff5",
-    "vehicle.zip": "d53c2eabe7db2436e6b9ef64234f61b0851d3abaa4b361857fa8e89c408bff8a"
-  },
-  "fixed": {
-    "AndroidManifest.xml": "6e03ecc8ae1d4ea95a405a8c8b2d65a7d6de4e66d99a500ae2c3ac39f89918c9",
-    "assets/ProjConfig.json": "1895fd286ab7aa55302b66dbac09ec6095b856b32e01ec04b8513c3d9c7fd5f2",
-    "assets/res/EngineRes/bl_data/DefaultTheme/libLayerAsset.so": "e2b2d8eebb308d0dec95b00e6ed36ff569640519185e4e8509a4a47662605a19",
-    "assets/res/EngineRes/bl_data/DefaultTheme/libMapAsset.so": "7192de3bae8c6cdb3e837fbb304068bf71039b86475d492fc72a1f8f971fb962",
-    "assets/res/EngineRes/bl_data/GblConfig.json": "d4d552fd1a7b96ac3e7750bc6754978a0b29dc7fea39e891b7c69e14e3eaa5ec",
-    "assets/res/EngineRes/bl_data/PerfConfig.json": "ef94a64007fa3102555d0d5906fb3a2a167578a13fd3f9fe84537af5c44f2196",
-    "assets/res/EngineRes/bl_data/reiff.cfg": "39d833b90cb57880d7ce057a8d9d09d1c9b5fa40ff31775db5f028190557c7cd",
-    "assets/res/HmiRes/EhpConfig.json": "217bc538ede912517430babd8e8bd164c073629361441b68009d99276a90daa9",
-    "assets/res/HmiRes/FuncConfig.dat": "d00714bab36c59f98fc935fe2230c587daf147dc91695f022ccceb0ad19fa8a2",
-    "assets/res/HmiRes/MultipleScreen.json": "c523f3e3172137b0a67bed709f858b84ec0b2b9779758955411ac6b2bfaba02e",
-    "assets/res/HmiRes/UiConfig.dat": "a0fb341fe1b8af8ce8db6784ca0b59d254efb67a7c7fa2c63b7aae8f2f8100e7",
-    "assets/res/HmiRes/voice_init/nvzhongyin.png": "4cc9cfd70306fd6f08371280724bafcc82e37928b0a20f1a2a3d6642f72a645b",
-    "classes.dex": "91c591c7cc08c26b3cd0d3f3fd549e1de823b2c7f1aae9e92743638c83fff881",
-    "classes2.dex": "1f7ff41d967f08d9030b1cd969980190c3f4a47f1f64f66517ca72deb3cc1d17",
-    "classes3.dex": "a28777c8d83a6058d645805521066191117a997955c06f953ece3896068fcc39",
-    "lib/armeabi-v7a/libCommon.so": "300815c69a8549da968d3c98cf4a789850cb0e39bd69a9f62efc8bf2892395d9",
-    "lib/armeabi-v7a/libGFrame.so": "d1040cb18d78370071f6261a25baa80eb246844142e52877474530a0e80b6888",
-    "lib/armeabi-v7a/libcmb_Common.so": "5d40ae7656d41409929986445407351a1fb130aa6e1ba42f04c1c5c8517c079d",
-    "lib/armeabi-v7a/libcmb_MainPackage.so": "f32738af1a85aa877ddfac12c7012df2797deffe16bde105b440552e299ba071",
-    "lib/armeabi-v7a/libcmb_font_cn.so": "cec3546a774d5fa7b4eb170a02caf4fef62e980b81ba8ee5e8244061c43f1a78",
-    "lib/armeabi-v7a/libdumpcrash.so": "047d353f5bcc803e654657ab34b12838fb46a1eebe4cfc06195c4e6e935d9649",
-    "lib/armeabi-v7a/libhsl.so": "c3d8fb7c5ddc74a7220a1ba993cb7af2eb7cb0806e45c3a8ef372d04a65c5b46",
-    "res/drawable-hdpi-v4/navigation_widget_close_normal.png": "79b304b4958d2a51357d4373a14c89afa676a89e8ddd72b6d64f6fbee70de55e",
-    "res/drawable-hdpi-v4/navigation_widget_close_pressed.png": "21fca11075aa13b51cba40f19d98bd3249674281655945e302b3abaa5277f5a2",
-    "resources.arsc": "fe0f258484cc081353bc15ebeb8dbb2824a5d521ad4378ff3d9a6d45b34d6eb4",
-    "lib/armeabi-v7a/libInstrumentPannelLarge.so": "f7836502d01e4c7517fc48d62fe013a3f3bf0628b41847e998f03988f84fdcd0",
-    "lib/armeabi-v7a/libauto3dgeneration.so": "d55c8ca9f0bc0a8e192c5038b3a83bf2faf46840fb2ce6385ce79f1b80075224",
-    "lib/armeabi-v7a/libInstrumentPannelSmall.so": "6c2c1617f3a580219a99c5951cdf6e0a9e29fb3b9492e27a9396da7fadae8b0e",
-    "lib/armeabi-v7a/libcmb_InstrumentPannelLargePackage.so": "daa1fe1d8e78ecfb3117fdeede954d8478e31b430ed383e505505c6a1424b9de",
-    "lib/armeabi-v7a/libcmb_InstrumentPannelSmallPackage.so": "9b9610f50631ad7d314c3b6390c0b643d2afcaa0fa04276970f66ea1963bcdfd",
-    "lib/armeabi-v7a/libd19x.so": "623c6898bafaece630b48aeffa80939bc1e905f4b07e88d23b3995f5d76c38c8",
-    "assets/map6/reference/ecarx.adapterapi.jar": "7dd941b3e8dba454741453daf9238e42c96414bfcc05163816a440b2168f9d7e",
-    "assets/map6/reference/ecarx.adapterapi-dex.jar": "52cc8c2b388dd1aba4bda90459ead24bb0b525d2acd532fd06c5a26217e5627a"
+    "r8.jar": "38a9ffaaebbd17d1514e3ecbff5a85b989bb13c551b9e224c7409514eea84ff5"
   },
   "generated": {
     "classes4.dex": "bcd7c3b2b820f58a1c839624cd8894a760980a436c7220ba621f12a4bda7f42e",
     "lib/armeabi-v7a/libautonavi.so": "9eacbc6bd2c5761ec8d16ed2f08150fe2796e55fb3a96ac7793cbe080526bee1"
   },
-  "official_members": 1652,
-  "members": 1687,
-  "unsigned_sha256": "d4514700ab8d759131ba00583eeb523d8b10a00e0405d72759ce598275f208e2",
-  "private_java": 53
+  "vendor": {
+    "AndroidManifest.xml": {
+      "file": "vendor/host/AndroidManifest.xml",
+      "sha256": "6e03ecc8ae1d4ea95a405a8c8b2d65a7d6de4e66d99a500ae2c3ac39f89918c9"
+    },
+    "classes.dex": {
+      "file": "vendor/host/classes.dex",
+      "sha256": "91c591c7cc08c26b3cd0d3f3fd549e1de823b2c7f1aae9e92743638c83fff881"
+    },
+    "classes2.dex": {
+      "file": "vendor/host/classes2.dex",
+      "sha256": "1f7ff41d967f08d9030b1cd969980190c3f4a47f1f64f66517ca72deb3cc1d17"
+    },
+    "classes3.dex": {
+      "file": "vendor/host/classes3.dex",
+      "sha256": "a28777c8d83a6058d645805521066191117a997955c06f953ece3896068fcc39"
+    },
+    "lib/armeabi-v7a/libdumpcrash.so": {
+      "file": "vendor/host/libdumpcrash.so",
+      "sha256": "047d353f5bcc803e654657ab34b12838fb46a1eebe4cfc06195c4e6e935d9649"
+    },
+    "resources.arsc": {
+      "file": "vendor/host/resources.arsc",
+      "sha256": "fe0f258484cc081353bc15ebeb8dbb2824a5d521ad4378ff3d9a6d45b34d6eb4"
+    },
+    "lib/armeabi-v7a/libInstrumentPannelLarge.so": {
+      "file": "vendor/panel/libInstrumentPannelLarge.so",
+      "sha256": "f7836502d01e4c7517fc48d62fe013a3f3bf0628b41847e998f03988f84fdcd0"
+    },
+    "lib/armeabi-v7a/libauto3dgeneration.so": {
+      "file": "vendor/panel/libauto3dgeneration.so",
+      "sha256": "d55c8ca9f0bc0a8e192c5038b3a83bf2faf46840fb2ce6385ce79f1b80075224"
+    },
+    "lib/armeabi-v7a/libInstrumentPannelSmall.so": {
+      "file": "vendor/panel/libInstrumentPannelSmall.so",
+      "sha256": "6c2c1617f3a580219a99c5951cdf6e0a9e29fb3b9492e27a9396da7fadae8b0e"
+    },
+    "lib/armeabi-v7a/libcmb_InstrumentPannelLargePackage.so": {
+      "file": "vendor/panel/libcmb_InstrumentPannelLargePackage.so",
+      "sha256": "daa1fe1d8e78ecfb3117fdeede954d8478e31b430ed383e505505c6a1424b9de"
+    },
+    "lib/armeabi-v7a/libcmb_InstrumentPannelSmallPackage.so": {
+      "file": "vendor/panel/libcmb_InstrumentPannelSmallPackage.so",
+      "sha256": "9b9610f50631ad7d314c3b6390c0b643d2afcaa0fa04276970f66ea1963bcdfd"
+    },
+    "lib/armeabi-v7a/libd19x.so": {
+      "file": "vendor/panel/libd19x.so",
+      "sha256": "623c6898bafaece630b48aeffa80939bc1e905f4b07e88d23b3995f5d76c38c8"
+    },
+    "assets/map6/reference/ecarx.adapterapi.jar": {
+      "file": "vendor/api/ecarx.adapterapi.jar",
+      "sha256": "7dd941b3e8dba454741453daf9238e42c96414bfcc05163816a440b2168f9d7e"
+    },
+    "assets/map6/reference/ecarx.adapterapi-dex.jar": {
+      "file": "vendor/api/ecarx.adapterapi-dex.jar",
+      "sha256": "52cc8c2b388dd1aba4bda90459ead24bb0b525d2acd532fd06c5a26217e5627a"
+    }
+  },
+  "patches": {
+    "assets/ProjConfig.json": {
+      "file": "patches/ProjConfig.json.patch",
+      "sha256": "f85f483b153c95b56c3857ce41c1ea66310ae6865f6fdd006268223601747d60",
+      "output": "1895fd286ab7aa55302b66dbac09ec6095b856b32e01ec04b8513c3d9c7fd5f2"
+    },
+    "assets/res/EngineRes/bl_data/DefaultTheme/libLayerAsset.so": {
+      "file": "patches/libLayerAsset.so.patch",
+      "sha256": "332177c3ac388382a05ea0eb988ce330d0bbd9c443ddab14ea024ac41f88a3ae",
+      "output": "e2b2d8eebb308d0dec95b00e6ed36ff569640519185e4e8509a4a47662605a19"
+    },
+    "assets/res/EngineRes/bl_data/DefaultTheme/libMapAsset.so": {
+      "file": "patches/libMapAsset.so.patch",
+      "sha256": "a20d3167a042bdca1856e23733d70dfb78ff2374c59a6abf59fe8d6c8336a5a6",
+      "output": "7192de3bae8c6cdb3e837fbb304068bf71039b86475d492fc72a1f8f971fb962"
+    },
+    "assets/res/EngineRes/bl_data/GblConfig.json": {
+      "file": "patches/GblConfig.json.patch",
+      "sha256": "e013023ecdb82baee1604bb261cc7980463e28c45fd9827716c92d6f2813d565",
+      "output": "d4d552fd1a7b96ac3e7750bc6754978a0b29dc7fea39e891b7c69e14e3eaa5ec"
+    },
+    "assets/res/EngineRes/bl_data/PerfConfig.json": {
+      "file": "patches/PerfConfig.json.patch",
+      "sha256": "a83abbacf5fc17a3081767d6a7d728c497b4974cb78238a689197d1c288b8738",
+      "output": "ef94a64007fa3102555d0d5906fb3a2a167578a13fd3f9fe84537af5c44f2196"
+    },
+    "assets/res/EngineRes/bl_data/reiff.cfg": {
+      "file": "patches/reiff.cfg.patch",
+      "sha256": "0ecadc761b0e1ff72798405aab89a60f13cc1b64235e7e4b38bbcbb52d7e739b",
+      "output": "39d833b90cb57880d7ce057a8d9d09d1c9b5fa40ff31775db5f028190557c7cd"
+    },
+    "assets/res/HmiRes/EhpConfig.json": {
+      "file": "patches/EhpConfig.json.patch",
+      "sha256": "fd3d8cbdef9aaf9671a13535a16e5d65fbbd8f781ef9fd4f4f5df0024b05aa80",
+      "output": "217bc538ede912517430babd8e8bd164c073629361441b68009d99276a90daa9"
+    },
+    "assets/res/HmiRes/FuncConfig.dat": {
+      "file": "patches/FuncConfig.dat.patch",
+      "sha256": "fb84f339d24af520c4b44071dfa2eabfe4b4f48d11bea4f62740185c46542aee",
+      "output": "d00714bab36c59f98fc935fe2230c587daf147dc91695f022ccceb0ad19fa8a2"
+    },
+    "assets/res/HmiRes/MultipleScreen.json": {
+      "file": "patches/MultipleScreen.json.patch",
+      "sha256": "ed4bb4dff68c41f83202c0eba57ab1e9903512297def824e97d22d85e0740472",
+      "output": "c523f3e3172137b0a67bed709f858b84ec0b2b9779758955411ac6b2bfaba02e"
+    },
+    "assets/res/HmiRes/UiConfig.dat": {
+      "file": "patches/UiConfig.dat.patch",
+      "sha256": "a33b8a3b20876a26c2ca91765b665d231604ceaea9982deea1bc02cc2d76ccca",
+      "output": "a0fb341fe1b8af8ce8db6784ca0b59d254efb67a7c7fa2c63b7aae8f2f8100e7"
+    },
+    "lib/armeabi-v7a/libCommon.so": {
+      "file": "patches/libCommon.so.patch",
+      "sha256": "38ad5d7128bb00d64489a27ceaee10b42b5c0eed0e9518dbbbacbb1214018102",
+      "output": "300815c69a8549da968d3c98cf4a789850cb0e39bd69a9f62efc8bf2892395d9"
+    }
+  },
+  "stock_resources": {
+    "assets/res/HmiRes/gframe_style/assets/AmapNumber-Bold.ttf": "ba7a0161962256c4042696ff916f18bf1e889856e835440b087ee0f04c86c570",
+    "assets/res/HmiRes/gframe_style/assets/Oswald-Regular.ttf": "3324614698f72cc606e4f62ba931a65931727fe4b28b2625784948cd669813ed",
+    "assets/res/HmiRes/gframe_style/assets/Roboto-Bold.ttf": "be620de74be35faf12bdf2aebccce5924f53af82c00950d5f1833417ab7ce649",
+    "assets/res/HmiRes/gframe_style/assets/Roboto-Regular.ttf": "be620de74be35faf12bdf2aebccce5924f53af82c00950d5f1833417ab7ce649",
+    "assets/res/HmiRes/gframe_style/assets/icomoon.ttf": "3fdc0ca967377282086d41e2f22dce9aafb5e08913b51268597662c4f4651293",
+    "assets/res/HmiRes/voice_init/nvzhongyin.png": "b5c82e2d7a789eae70fac134634dd83d715e22de4037d62e2e5090a28a606f46",
+    "lib/armeabi-v7a/libGFrame.so": "3e7749b7f124534924d1e88ac7a3f6079c53e81016f84161e2a9e4c8f6330927",
+    "lib/armeabi-v7a/libcmb_Common.so": "c59a640c69545204d5751fbb8df49d37bf63062a1d15b3229fdc6888f4b99bba",
+    "lib/armeabi-v7a/libcmb_MainPackage.so": "e8c02653b5e6e45d15b4f219c167d304e8600180aad3deed0430e9c5e727b8be",
+    "lib/armeabi-v7a/libcmb_font_cn.so": "d115f5d3530dd3d1efaf2df3a6bb54e6f9cf7d8941de6c2185dcfb4fb1ebceba",
+    "lib/armeabi-v7a/libhsl.so": "eccc51fd79196e8e3334ab297a6d200a8079720563e5276abe5dc65a83e4aabc",
+    "res/drawable-hdpi-v4/navigation_widget_close_normal.png": "859e1fecf59a8137e4a65a97bef8a5b98006ce82a00f393a3061b3fc0d43425a",
+    "res/drawable-hdpi-v4/navigation_widget_close_pressed.png": "27a1d50b814342a35cdc31355f0987d7f4dd2d91564f2371c5fa5b5cd2263261"
+  },
+  "omit": [
+    "lib/armeabi-v7a/libsgmain.so"
+  ],
+  "tail": [
+    "lib/armeabi-v7a/libInstrumentPannelLarge.so",
+    "lib/armeabi-v7a/libauto3dgeneration.so",
+    "lib/armeabi-v7a/libInstrumentPannelSmall.so",
+    "lib/armeabi-v7a/libcmb_InstrumentPannelLargePackage.so",
+    "lib/armeabi-v7a/libcmb_InstrumentPannelSmallPackage.so",
+    "lib/armeabi-v7a/libd19x.so",
+    "assets/res/HmiRes/CarLogo_Style/5/carLogo.dat",
+    "assets/res/HmiRes/CarLogo_Style/5/carLogoLow.dat",
+    "assets/res/HmiRes/CarLogo_Style/6/carLogo.dat",
+    "assets/res/HmiRes/CarLogo_Style/6/carLogoLow.dat",
+    "assets/res/HmiRes/CarLogo_Style/7/carLogo.dat",
+    "assets/res/HmiRes/CarLogo_Style/7/carLogoLow.dat",
+    "assets/res/HmiRes/CarLogo_Style/8/carLogo.dat",
+    "assets/res/HmiRes/CarLogo_Style/8/carLogoLow.dat",
+    "assets/res/HmiRes/CarLogo_Style/9/carLogo.dat",
+    "assets/res/HmiRes/CarLogo_Style/9/carLogoLow.dat",
+    "assets/res/HmiRes/CarLogo_Style/10/carLogo.dat",
+    "assets/res/HmiRes/CarLogo_Style/10/carLogoLow.dat",
+    "assets/res/HmiRes/CarLogo_Style/11/carLogo.dat",
+    "assets/res/HmiRes/CarLogo_Style/11/carLogoLow.dat",
+    "assets/res/HmiRes/CarLogo_Style/12/carLogo.dat",
+    "assets/res/HmiRes/CarLogo_Style/12/carLogoLow.dat",
+    "assets/res/HmiRes/CarLogo_Style/13/carLogo.dat",
+    "assets/res/HmiRes/CarLogo_Style/13/carLogoLow.dat",
+    "assets/res/HmiRes/CarLogo_Style/14/carLogo.dat",
+    "assets/res/HmiRes/CarLogo_Style/14/carLogoLow.dat",
+    "assets/res/HmiRes/CarLogo_Style/15/carLogo.dat",
+    "assets/res/HmiRes/CarLogo_Style/15/carLogoLow.dat",
+    "assets/res/HmiRes/CarLogo_Style/16/carLogo.dat",
+    "assets/res/HmiRes/CarLogo_Style/16/carLogoLow.dat",
+    "classes4.dex",
+    "assets/map6/reference/ecarx.adapterapi.jar",
+    "assets/map6/reference/ecarx.adapterapi-dex.jar"
+  ],
+  "metadata": {
+    "AndroidManifest.xml": [
+      [
+        2026,
+        2,
+        24,
+        12,
+        19,
+        48
+      ],
+      8,
+      0,
+      25165824,
+      20,
+      20
+    ],
+    "assets/res/EngineRes/bl_data/DefaultTheme/libLayerAsset.so": [
+      [
+        2026,
+        2,
+        24,
+        13,
+        10,
+        52
+      ],
+      0,
+      0,
+      25165824,
+      20,
+      20
+    ],
+    "assets/res/EngineRes/bl_data/DefaultTheme/libMapAsset.so": [
+      [
+        2026,
+        2,
+        14,
+        7,
+        55,
+        48
+      ],
+      0,
+      0,
+      25165824,
+      20,
+      20
+    ],
+    "assets/res/EngineRes/bl_data/GblConfig.json": [
+      [
+        2026,
+        2,
+        8,
+        21,
+        11,
+        32
+      ],
+      8,
+      0,
+      25165824,
+      20,
+      20
+    ],
+    "assets/res/HmiRes/CarLogo_Style/1/carLogo.dat": [
+      [
+        2026,
+        1,
+        5,
+        21,
+        50,
+        58
+      ],
+      8,
+      0,
+      25165824,
+      20,
+      20
+    ],
+    "assets/res/HmiRes/CarLogo_Style/1/carLogoLow.dat": [
+      [
+        2026,
+        1,
+        5,
+        21,
+        50,
+        58
+      ],
+      8,
+      0,
+      25165824,
+      20,
+      20
+    ],
+    "assets/res/HmiRes/CarLogo_Style/2/carLogo.dat": [
+      [
+        2025,
+        9,
+        10,
+        9,
+        18,
+        42
+      ],
+      8,
+      0,
+      25165824,
+      20,
+      20
+    ],
+    "assets/res/HmiRes/CarLogo_Style/2/carLogoLow.dat": [
+      [
+        2025,
+        7,
+        22,
+        0,
+        47,
+        16
+      ],
+      8,
+      0,
+      25165824,
+      20,
+      20
+    ],
+    "assets/res/HmiRes/CarLogo_Style/3/carLogo.dat": [
+      [
+        2025,
+        8,
+        24,
+        9,
+        19,
+        44
+      ],
+      8,
+      0,
+      25165824,
+      20,
+      20
+    ],
+    "assets/res/HmiRes/CarLogo_Style/3/carLogoLow.dat": [
+      [
+        2025,
+        7,
+        22,
+        0,
+        47,
+        16
+      ],
+      8,
+      0,
+      25165824,
+      20,
+      20
+    ],
+    "assets/res/HmiRes/FuncConfig.dat": [
+      [
+        2026,
+        2,
+        24,
+        13,
+        29,
+        24
+      ],
+      8,
+      0,
+      25165824,
+      20,
+      20
+    ],
+    "assets/res/HmiRes/gframe_style/assets/AmapNumber-Bold.ttf": [
+      [
+        1981,
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      8,
+      0,
+      0,
+      0,
+      0
+    ],
+    "assets/res/HmiRes/gframe_style/assets/Oswald-Regular.ttf": [
+      [
+        1981,
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      8,
+      0,
+      0,
+      0,
+      0
+    ],
+    "assets/res/HmiRes/gframe_style/assets/Roboto-Bold.ttf": [
+      [
+        1981,
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      8,
+      0,
+      0,
+      0,
+      0
+    ],
+    "assets/res/HmiRes/gframe_style/assets/Roboto-Regular.ttf": [
+      [
+        1981,
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      8,
+      0,
+      0,
+      0,
+      0
+    ],
+    "assets/res/HmiRes/gframe_style/assets/icomoon.ttf": [
+      [
+        1981,
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      8,
+      0,
+      0,
+      0,
+      0
+    ],
+    "assets/res/HmiRes/voice_init/nvzhongyin.png": [
+      [
+        1981,
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "assets/res/HmiRes/voice_init/tts/voices/nvzhongyin": [
+      [
+        2025,
+        5,
+        29,
+        15,
+        51,
+        8
+      ],
+      8,
+      0,
+      25165824,
+      20,
+      20
+    ],
+    "classes.dex": [
+      [
+        2026,
+        2,
+        24,
+        13,
+        47,
+        38
+      ],
+      8,
+      0,
+      25165824,
+      20,
+      20
+    ],
+    "classes2.dex": [
+      [
+        2026,
+        1,
+        26,
+        7,
+        32,
+        14
+      ],
+      8,
+      0,
+      25165824,
+      20,
+      20
+    ],
+    "classes3.dex": [
+      [
+        2026,
+        1,
+        26,
+        7,
+        32,
+        14
+      ],
+      8,
+      0,
+      25165824,
+      20,
+      20
+    ],
+    "lib/armeabi-v7a/libGFrame.so": [
+      [
+        1981,
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      8,
+      0,
+      0,
+      0,
+      0
+    ],
+    "lib/armeabi-v7a/libautonavi.so": [
+      [
+        2026,
+        2,
+        11,
+        23,
+        42,
+        58
+      ],
+      8,
+      0,
+      25165824,
+      20,
+      20
+    ],
+    "lib/armeabi-v7a/libcmb_Common.so": [
+      [
+        1981,
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      8,
+      0,
+      0,
+      0,
+      0
+    ],
+    "lib/armeabi-v7a/libcmb_MainPackage.so": [
+      [
+        1981,
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      8,
+      0,
+      0,
+      0,
+      0
+    ],
+    "lib/armeabi-v7a/libcmb_font_cn.so": [
+      [
+        1981,
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      8,
+      0,
+      0,
+      0,
+      0
+    ],
+    "lib/armeabi-v7a/libhsl.so": [
+      [
+        1981,
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      8,
+      0,
+      0,
+      0,
+      0
+    ],
+    "res/drawable-hdpi-v4/navigation_widget_close_normal.png": [
+      [
+        1981,
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "res/drawable-hdpi-v4/navigation_widget_close_pressed.png": [
+      [
+        1981,
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "resources.arsc": [
+      [
+        1981,
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      0,
+      0,
+      25165824,
+      20,
+      20
+    ],
+    "lib/armeabi-v7a/libInstrumentPannelLarge.so": [
+      [
+        2025,
+        11,
+        27,
+        0,
+        0,
+        0
+      ],
+      8,
+      3,
+      2175008768,
+      20,
+      20
+    ],
+    "lib/armeabi-v7a/libauto3dgeneration.so": [
+      [
+        2025,
+        11,
+        27,
+        0,
+        0,
+        0
+      ],
+      8,
+      3,
+      2175008768,
+      20,
+      20
+    ],
+    "lib/armeabi-v7a/libInstrumentPannelSmall.so": [
+      [
+        2025,
+        11,
+        27,
+        0,
+        0,
+        0
+      ],
+      8,
+      3,
+      2175008768,
+      20,
+      20
+    ],
+    "lib/armeabi-v7a/libcmb_InstrumentPannelLargePackage.so": [
+      [
+        2025,
+        11,
+        27,
+        0,
+        0,
+        0
+      ],
+      8,
+      3,
+      2175008768,
+      20,
+      20
+    ],
+    "lib/armeabi-v7a/libcmb_InstrumentPannelSmallPackage.so": [
+      [
+        2025,
+        11,
+        27,
+        0,
+        0,
+        0
+      ],
+      8,
+      3,
+      2175008768,
+      20,
+      20
+    ],
+    "lib/armeabi-v7a/libd19x.so": [
+      [
+        2026,
+        10,
+        22,
+        0,
+        0,
+        0
+      ],
+      8,
+      3,
+      2175008768,
+      20,
+      20
+    ],
+    "classes4.dex": [
+      [
+        1980,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      8,
+      0,
+      25165824,
+      20,
+      20
+    ],
+    "assets/map6/reference/ecarx.adapterapi.jar": [
+      [
+        1980,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      8,
+      0,
+      25165824,
+      20,
+      20
+    ],
+    "assets/map6/reference/ecarx.adapterapi-dex.jar": [
+      [
+        1980,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      8,
+      0,
+      25165824,
+      20,
+      20
+    ]
+  },
+  "members": 1692,
+  "official_members": 1665,
+  "unsigned_sha256": "18bdface194168d8e8b95480622452328680cbba23f11fa2934dd19b7bb5fbab",
+  "unsigned_bytes": 141791194
 }

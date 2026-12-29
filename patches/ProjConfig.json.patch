@@ -1,0 +1,16 @@
+diff --git a/original b/original
+index fe2044a..e81cdaa 100644
+--- a/original
++++ b/original
+@@ -1,9 +1,9 @@
+ {
+   "UserPath": "..", 
+   "Log": {
+-    "LogMaxFileSize": 5, 
++    "LogMaxFileSize": 2, 
+     "LogLevel": 0, 
+-    "LogMaxFiles": 80, 
++    "LogMaxFiles": 20, 
+     "LogPath": "/sdcard/amapauto9/Log/", 
+     "LogGroupMask": 0, 
+     "DumpPath": "./dumppath"

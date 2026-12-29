@@ -1,379 +1,485 @@
 [
   {
     "id": "dcy",
+    "name": "DCY11 最小通道骨架（入口代理、轮询注入、UUID 与四层空壳）",
     "requires": [],
     "source": [
       "src/BuildFlag.java",
-      "src/Dcy91Injector.java"
+      "src/Dcy91Injector.java",
+      "src/ECARX_Default_InteractionImpl.java",
+      "src/JILI_AndroidO_InteractionImpl.java",
+      "src/JILI_Gkui_Default_InteractionImpl.java",
+      "src/LG_DCY11_InteractionImpl.java",
+      "src/com/autonavi/amapauto/app/DcyApplicationProxy.java",
+      "stubs/android/car/Car.java",
+      "stubs/android/car/media/CarAudioManager.java",
+      "stubs/android/car/media/ICarVolumeCallback.java",
+      "stubs/bq.java",
+      "stubs/com/autonavi/amapauto/app/MapApplicationProxy.java",
+      "stubs/com/autonavi/amapauto/common/Coord3DDouble.java",
+      "stubs/com/autonavi/amapauto/jni/AndroidDriveNavigation.java",
+      "stubs/com/autonavi/amapauto/jni/protocol/AndroidProtocolExe.java",
+      "stubs/com/autonavi/amapauto/jni/protocol/data/PowerInfoData.java",
+      "stubs/com/autonavi/amapauto/location/model/GPSDatetime.java",
+      "stubs/com/autonavi/amapauto/location/model/LocDrPos.java",
+      "stubs/com/autonavi/amapauto/location/model/LocFeedbackNode.java",
+      "stubs/com/autonavi/amapauto/location/model/LocMMFeedbackInfo.java",
+      "stubs/com/autonavi/amapauto/location/model/LocMountAngle.java",
+      "stubs/com/autonavi/amapauto/location/model/LocViaductValid.java",
+      "stubs/com/ecarx/sdk/device/DeviceAPI.java",
+      "stubs/com/ecarx/sdk/device/IEcarxIdWatcher.java",
+      "stubs/com/ecarx/sdk/device/daynightmode/IDayNightMode.java",
+      "stubs/com/ecarx/sdk/openapi/ECarXApiClient.java",
+      "stubs/com/ecarx/sdk/vehicle/VehicleAPI.java",
+      "stubs/com/ecarx/sdk/vehicle/carinfo/ICarInfo.java",
+      "stubs/com/ecarx/sdk/vehicle/dashboard/IDashboard.java",
+      "stubs/com/ecarx/xui/adaptapi/navigation/INavigation.java",
+      "stubs/com/ecarx/xui/adaptapi/navigation/Navigation.java",
+      "stubs/com/ecarx/xui/adaptapi/navigation/dr/IDrAPInfo.java",
+      "stubs/com/ecarx/xui/adaptapi/navigation/dr/IDrAutoByFwk.java",
+      "stubs/com/ecarx/xui/adaptapi/navigation/dr/IDrAutoByMap.java",
+      "stubs/com/ecarx/xui/adaptapi/navigation/dr/IDrFeedback.java",
+      "stubs/com/ecarx/xui/adaptapi/navigation/speed/ISpeed.java",
+      "stubs/com/ecarx/xui/adaptapi/navigation/speed/ISpeedCallback.java",
+      "stubs/com/ecarx/xui/adaptapi/navigation/speed/ISpeedLimitingInfo.java",
+      "stubs/com/ecarx/xui/adaptapi/vehicle/Vehicle.java",
+      "stubs/com/ecarx/xui/adaptapi/vehicle/dashboard/IDashboard.java",
+      "stubs/com/ecarx/xui/adaptapi/vehicle/sensor/ISensor.java",
+      "stubs/cp.java",
+      "stubs/sj.java",
+      "stubs/tj.java",
+      "stubs/uo.java",
+      "stubs/vo.java"
     ],
-    "external_java": 44
+    "members": []
   },
   {
     "id": "dcy-daynight",
+    "name": "DCY11 昼夜切换（ui_night_mode 监听 + IDayNightMode + 状态栏深浅图标）",
     "requires": [
       "dcy"
     ],
-    "source": [],
-    "external_java": 2
+    "source": [
+      "src/JILI_Gkui_Default_InteractionImpl.java",
+      "src/LG_DCY11_InteractionImpl.java"
+    ],
+    "members": []
   },
   {
     "id": "dcy-acc",
+    "name": "双路 ACC 电源与仪表状态监听（XUI Dashboard + SDK DashboardHint）",
     "requires": [
       "dcy-daynight"
     ],
-    "source": [],
-    "external_java": 2
+    "source": [
+      "src/JILI_Gkui_Default_InteractionImpl.java",
+      "src/JILI_AndroidO_InteractionImpl.java"
+    ],
+    "members": []
   },
   {
     "id": "dcy-energy-isl",
+    "name": "新能源类型识别、ISensor 电量与 ISL 智能限速联动",
     "requires": [
       "dcy-acc"
     ],
-    "source": [],
-    "external_java": 6
+    "source": [
+      "src/com/autonavi/amapauto/business/factory/preassemble/geely/bean/EleLimit.java",
+      "src/com/autonavi/amapauto/business/factory/preassemble/geely/bean/JctWay.java",
+      "src/com/autonavi/amapauto/business/factory/preassemble/geely/bean/RoadInfo.java",
+      "src/com/autonavi/amapauto/business/factory/preassemble/geely/bean/SpeedLimit.java",
+      "src/JILI_Gkui_Default_InteractionImpl.java",
+      "src/JILI_AndroidO_InteractionImpl.java"
+    ],
+    "members": []
   },
   {
     "id": "dcy-car-audio",
+    "name": "AndroidO 车机音频焦点、AudioAttributes 与 CarAudioManager 音量通道",
     "requires": [
       "dcy-energy-isl"
     ],
-    "source": [],
-    "external_java": 1
+    "source": [
+      "src/JILI_AndroidO_InteractionImpl.java"
+    ],
+    "members": []
   },
   {
     "id": "dcy-dr-core",
+    "name": "惯导 DR 前融合基础接入（安装角、监听、位置拼装与地图匹配回传）",
     "requires": [
       "dcy-energy-isl"
     ],
-    "source": [],
-    "external_java": 3
+    "source": [
+      "src/com/autonavi/amapauto/business/dr/DrFrontFusionParam.java",
+      "src/JILI_Gkui_Default_InteractionImpl.java",
+      "src/LG_DCY11_InteractionImpl.java"
+    ],
+    "members": []
   },
   {
     "id": "dcy-immersive",
+    "name": "A 版原厂启动器沉浸式透明状态栏与 64/152 上下避让代码框架",
     "requires": [
       "dcy-dr-core"
     ],
-    "source": [],
-    "external_java": 2
+    "source": [
+      "src/JILI_Gkui_Default_InteractionImpl.java",
+      "src/LG_DCY11_InteractionImpl.java"
+    ],
+    "members": []
   },
   {
     "id": "panel-final",
+    "name": "最终可用仪表插件、资源包与桥接库（直接锚定 v19 稳定成品）",
     "requires": [],
     "source": [],
-    "external_java": 0
-  },
-  {
-    "id": "legacy-frame",
-    "requires": [],
-    "source": [],
-    "external_java": 0
-  },
-  {
-    "id": "legacy-scale",
-    "requires": [],
-    "source": [],
-    "external_java": 0
-  },
-  {
-    "id": "render",
-    "requires": [
-      "legacy-frame",
-      "legacy-scale"
-    ],
-    "source": [],
-    "external_java": 0
+    "members": [
+      "lib/armeabi-v7a/libInstrumentPannelLarge.so",
+      "lib/armeabi-v7a/libInstrumentPannelSmall.so",
+      "lib/armeabi-v7a/libcmb_InstrumentPannelLargePackage.so",
+      "lib/armeabi-v7a/libcmb_InstrumentPannelSmallPackage.so",
+      "lib/armeabi-v7a/libd19x.so"
+    ]
   },
   {
     "id": "lights",
+    "name": "Device_5 导航红绿灯显示（不含起步音）",
     "requires": [],
     "source": [],
-    "external_java": 0
-  },
-  {
-    "id": "fonts",
-    "requires": [],
-    "source": [],
-    "external_java": 0
-  },
-  {
-    "id": "icons",
-    "requires": [],
-    "source": [],
-    "external_java": 0
+    "members": [
+      "assets/res/EngineRes/bl_data/DefaultTheme/libLayerAsset.so"
+    ]
   },
   {
     "id": "projconfig",
+    "name": "日志文件上限",
     "requires": [],
     "source": [],
-    "external_java": 0
+    "members": [
+      "assets/ProjConfig.json"
+    ]
   },
   {
     "id": "ehpconfig",
+    "name": "性能跟踪记录",
     "requires": [],
     "source": [],
-    "external_java": 0
+    "members": [
+      "assets/res/HmiRes/EhpConfig.json"
+    ]
   },
   {
     "id": "perfconfig",
+    "name": "建筑、光照与渲染开关",
     "requires": [],
     "source": [],
-    "external_java": 0
+    "members": [
+      "assets/res/EngineRes/bl_data/PerfConfig.json"
+    ]
   },
   {
     "id": "reiff",
+    "name": "reiff 开关",
     "requires": [],
     "source": [],
-    "external_java": 0
+    "members": [
+      "assets/res/EngineRes/bl_data/reiff.cfg"
+    ]
   },
   {
     "id": "gbl",
+    "name": "官方 9.1 GblConfig.json 基座（14 节 / 1956 标量叶 AES 编解码）",
     "requires": [],
     "source": [],
-    "external_java": 0
+    "members": [
+      "assets/res/EngineRes/bl_data/GblConfig.json"
+    ]
   },
   {
     "id": "gbl-lane-tl",
+    "name": "开启巡航车道级、数字导航与 AI 红绿灯预报",
     "requires": [
       "gbl"
     ],
     "source": [],
-    "external_java": 0
+    "members": []
   },
   {
     "id": "gbl-viewport",
+    "name": "0224 继承的 nvwa 三档建筑视口裁剪因子（1.5/1.6→1.0）",
     "requires": [
       "gbl"
     ],
     "source": [],
-    "external_java": 0
+    "members": []
   },
   {
     "id": "gbl-nosky",
+    "name": "关闭 3D 天空盒与三档卷轴天空（回归 7.5 观感降 GPU 负载）",
     "requires": [
       "gbl"
     ],
     "source": [],
-    "external_java": 0
+    "members": []
   },
   {
     "id": "gbl-format-compact",
+    "name": "历史 GblConfig 紧凑序列化格式（单行无缩进）",
     "requires": [
       "gbl"
     ],
     "source": [],
-    "external_java": 0
+    "members": []
   },
   {
     "id": "ui",
+    "name": "官方 9.1 UiConfig.dat 基座（429 键 B 族 AES 编解码）",
     "requires": [],
     "source": [],
-    "external_java": 0
+    "members": [
+      "assets/res/HmiRes/UiConfig.dat"
+    ]
   },
   {
     "id": "ui-no-hello",
+    "name": "关闭冷启动「主人好」问候语（IsOpenSayHelloMode 1→0）",
     "requires": [
       "ui"
     ],
     "source": [],
-    "external_java": 0
+    "members": []
   },
   {
     "id": "screen",
+    "name": "多屏布局、巡航与导航场景",
     "requires": [],
     "source": [],
-    "external_java": 0
+    "members": [
+      "assets/res/HmiRes/MultipleScreen.json"
+    ]
   },
   {
     "id": "widget",
+    "name": "DCY11 桌面小窗 610×830",
     "requires": [
       "screen"
     ],
     "source": [],
-    "external_java": 0
+    "members": [
+      "assets/res/HmiRes/MultipleScreen.json"
+    ]
   },
   {
     "id": "fc",
+    "name": "官方 9.1 FuncConfig.dat 基座（723 键 AES 编解码）",
     "requires": [],
     "source": [],
-    "external_java": 0
+    "members": [
+      "assets/res/HmiRes/FuncConfig.dat"
+    ]
   },
   {
     "id": "fc-position",
+    "name": "定位方式、安装角与回传种子",
     "requires": [
       "fc"
     ],
     "source": [],
-    "external_java": 0
+    "members": []
   },
   {
     "id": "fc-voice",
+    "name": "车机音量、音频焦点和播报默认值",
     "requires": [
       "fc"
     ],
     "source": [],
-    "external_java": 0
+    "members": []
   },
   {
     "id": "fc-cruise",
+    "name": "历史 6.1 巡航与后台巡航关闭项",
     "requires": [
       "fc"
     ],
     "source": [],
-    "external_java": 0
+    "members": []
   },
   {
     "id": "fc-display",
+    "name": "昼夜、状态栏和导航显示",
     "requires": [
       "fc"
     ],
     "source": [],
-    "external_java": 0
+    "members": []
   },
   {
     "id": "fc-bg",
+    "name": "后台组件与桌面联动",
     "requires": [
       "fc"
     ],
     "source": [],
-    "external_java": 0
+    "members": []
   },
   {
     "id": "fc-cruise-lights",
+    "name": "开启巡航红绿灯显示",
     "requires": [
       "fc"
     ],
     "source": [],
-    "external_java": 0
+    "members": []
   },
   {
     "id": "fc-startup",
+    "name": "启动存储校验与升级关闭（去开机U盘弹窗与OTA）",
     "requires": [
       "fc"
     ],
     "source": [],
-    "external_java": 0
+    "members": []
   },
   {
     "id": "fc-home",
+    "name": "隐藏高德主界面与导航页 Home 键",
     "requires": [
       "fc"
     ],
     "source": [],
-    "external_java": 0
+    "members": []
   },
   {
     "id": "fc-oem-id",
+    "name": "吉利 6.1 前装渠道身份与路况标识",
     "requires": [
       "fc"
     ],
     "source": [],
-    "external_java": 0
+    "members": []
   },
   {
     "id": "fc-account",
+    "name": "车企账号绑定、激活标识与证书校验策略",
     "requires": [
       "fc"
     ],
     "source": [],
-    "external_java": 0
+    "members": []
   },
   {
     "id": "fc-vehicle-io",
+    "name": "隧道通知、限速透传、退图位置与车机状态",
     "requires": [
       "fc"
     ],
     "source": [],
-    "external_java": 0
+    "members": []
   },
   {
     "id": "fc-render-fx",
+    "name": "阴影、建筑遮挡与天气粒子渲染开关",
     "requires": [
       "fc"
     ],
     "source": [],
-    "external_java": 0
+    "members": []
   },
   {
     "id": "fc-ui-extras",
+    "name": "车标、静音提示、问候语、行程与离线帮助",
     "requires": [
       "fc"
     ],
     "source": [],
-    "external_java": 0
+    "members": []
   },
   {
     "id": "fc-misc-oem",
+    "name": "语音麦增益、词库、讯飞、蓝牙遥控与网络直连",
     "requires": [
       "fc"
     ],
     "source": [],
-    "external_java": 0
+    "members": []
   },
   {
     "id": "fc-format-legacy",
+    "name": "历史 FuncConfig 重序列化格式（2 空格）",
     "requires": [
       "fc"
     ],
     "source": [],
-    "external_java": 0
+    "members": []
   },
   {
     "id": "notification",
+    "name": "关闭后台常驻通知",
     "requires": [
       "fc"
     ],
     "source": [],
-    "external_java": 0
+    "members": []
   },
   {
     "id": "dr-listen",
+    "name": "恢复前融合监听",
     "requires": [
       "dcy-immersive"
     ],
-    "source": [],
-    "external_java": 1
+    "source": [
+      "src/JILI_Gkui_Default_InteractionImpl.java"
+    ],
+    "members": []
   },
   {
     "id": "fusion",
+    "name": "前融合开关和匹配反馈",
     "requires": [
       "fc-position",
       "dr-listen"
     ],
     "source": [],
-    "external_java": 0
+    "members": []
   },
   {
     "id": "dr-feedback",
+    "name": "反馈坐标类型、单位及类型透传",
     "requires": [
       "dr-listen"
     ],
-    "source": [],
-    "external_java": 1
+    "source": [
+      "src/JILI_Gkui_Default_InteractionImpl.java"
+    ],
+    "members": []
   },
   {
     "id": "audio-focus",
+    "name": "共存模式焦点处理 C5",
     "requires": [
       "dcy-car-audio"
     ],
-    "source": [],
-    "external_java": 1
+    "source": [
+      "src/JILI_AndroidO_InteractionImpl.java"
+    ],
+    "members": []
   },
   {
     "id": "audio-release",
+    "name": "异常中断后释放焦点 C6",
     "requires": [
       "audio-focus"
     ],
-    "source": [],
-    "external_java": 1
-  },
-  {
-    "id": "host",
-    "requires": [],
-    "source": [],
-    "external_java": 0
+    "source": [
+      "src/JILI_AndroidO_InteractionImpl.java"
+    ],
+    "members": []
   },
   {
     "id": "oem",
+    "name": "A 版系统栏与上下避让",
     "requires": [
       "dcy-immersive",
       "fc"
@@ -381,69 +487,93 @@
     "source": [
       "src/BuildFlag.java"
     ],
-    "external_java": 0
+    "members": []
   },
   {
     "id": "pitch",
+    "name": "原厂分档俯仰角与视场",
     "requires": [
       "screen"
     ],
     "source": [],
-    "external_java": 0
+    "members": [
+      "assets/res/EngineRes/bl_data/DefaultTheme/libMapAsset.so"
+    ]
   },
   {
     "id": "progress",
+    "name": "路口进度条局部刷新",
     "requires": [
       "panel-final"
     ],
     "source": [],
-    "external_java": 0
+    "members": [
+      "lib/armeabi-v7a/libCommon.so"
+    ]
   },
   {
     "id": "volume",
+    "name": "高德内部音量",
     "requires": [
       "fc-voice"
     ],
     "source": [],
-    "external_java": 0
+    "members": []
   },
   {
     "id": "acc-xui",
+    "name": "attachVehicleACCStatusObserver 返回 boolean",
     "requires": [
       "dcy-acc"
     ],
-    "source": [],
-    "external_java": 1
+    "source": [
+      "stubs/com/ecarx/xui/adaptapi/vehicle/dashboard/IDashboard.java"
+    ],
+    "members": []
   },
   {
     "id": "acc-sdk",
+    "name": "attachDashboardHintChangeObserver 返回 boolean",
     "requires": [
       "dcy-acc"
     ],
-    "source": [],
-    "external_java": 1
+    "source": [
+      "stubs/com/ecarx/sdk/vehicle/dashboard/IDashboard.java"
+    ],
+    "members": []
   },
   {
     "id": "daynight",
+    "name": "车友日夜回调返回类型，待核对 SDK",
     "requires": [
       "dcy-daynight"
     ],
-    "source": [],
-    "external_java": 1
+    "source": [
+      "stubs/com/ecarx/sdk/device/daynightmode/IDayNightMode.java"
+    ],
+    "members": []
   },
   {
     "id": "dcy-map-route",
+    "name": "共存地图独立目录",
     "requires": [
       "oem",
       "dr-feedback"
     ],
     "source": [
-      "src/Map5Route.java"
+      "src/Map5Route.java",
+      "stubs/ee.java",
+      "stubs/nu.java",
+      "stubs/com/autonavi/amapauto/jni/GAdaAndroid.java",
+      "stubs/com/autonavi/amapauto/offline/model/StorageInfo.java",
+      "stubs/uo.java",
+      "src/JILI_Gkui_Default_InteractionImpl.java"
     ],
-    "external_java": 6
+    "members": []
   },
   {
     "id": "dcy-map-volume",
+    "name": "AdaptAPI 地图卷对照",
     "requires": [
       "dcy-map-route"
     ],
@@ -451,22 +581,28 @@
       "src/Map6Volume.java",
       "src/Dcy91Injector.java"
     ],
-    "external_java": 0
+    "members": [
+      "assets/map6/reference/ecarx.adapterapi-dex.jar",
+      "assets/map6/reference/ecarx.adapterapi.jar"
+    ]
   },
   {
     "id": "dcy-acc-observe",
+    "name": "DCY11 点火状态只读观察",
     "requires": [
       "dcy-immersive",
       "acc-xui",
       "acc-sdk"
     ],
     "source": [
+      "src/LG_DCY11_InteractionImpl.java",
       "src/AccObserve.java"
     ],
-    "external_java": 1
+    "members": []
   },
   {
     "id": "dcy-acc-forward",
+    "name": "DCY11 点火变化通知原生引擎",
     "requires": [
       "dcy-acc-observe",
       "dcy-map-route",
@@ -474,20 +610,26 @@
     ],
     "source": [
       "src/AccPower.java",
-      "src/AccObserve.java"
+      "src/AccObserve.java",
+      "src/JILI_Gkui_Default_InteractionImpl.java",
+      "src/JILI_AndroidO_InteractionImpl.java"
     ],
-    "external_java": 2
+    "members": []
   },
   {
     "id": "dcy-speed-text",
+    "name": "DCY11 主屏导航当帧车速",
     "requires": [
       "dcy-acc-forward",
       "fusion"
     ],
     "source": [
       "src/DcySpeed.java",
+      "src/JILI_Gkui_Default_InteractionImpl.java",
       "lib/speed_text.py"
     ],
-    "external_java": 1
+    "members": [
+      "lib/armeabi-v7a/libautonavi.so"
+    ]
   }
 ]

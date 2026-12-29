@@ -1,12 +1,13 @@
-import copy
-import json
 from pathlib import Path
+import subprocess
 import tempfile
 import unittest
-from zipfile import ZipFile
+from zipfile import ZipFile, ZipInfo
 
 import build
 from tools.check_public import audit
+from tools.fetch_tools import fetch
+from tools.make_patch import difference
 
 
 class Guards(unittest.TestCase):
@@ -16,8 +17,13 @@ class Guards(unittest.TestCase):
 
     def test_release(self):
         build.validate(self.lock, self.plan)
-        self.assertEqual(len(self.plan), 62)
-        self.assertEqual(self.lock["members"], 1687)
+        self.assertEqual(len(self.plan), 56)
+        self.assertEqual(self.lock["members"], 1692)
+        self.assertEqual(len(self.lock["vendor"]), 14)
+        self.assertEqual(len(self.lock["patches"]), 11)
+        self.assertEqual(len(self.lock["stock_resources"]), 13)
+        self.assertEqual(self.lock["stage"], "pre-merge")
+        self.assertEqual(self.lock["version"], "0.9.69")
 
     def test_plan_order(self):
         self.plan[0]["requires"] = [self.plan[-1]["id"]]
@@ -36,8 +42,53 @@ class Guards(unittest.TestCase):
     def test_missing_inputs(self):
         with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp)
-            with self.assertRaisesRegex(ValueError, "components.zip"):
+            with self.assertRaisesRegex(ValueError, "r8.jar"):
                 build.check_inputs(self.lock, folder / "missing.apk", folder)
+
+    def test_legacy_module_rejected(self):
+        self.plan[-1]["id"] = "render"
+        with self.assertRaisesRegex(ValueError, "legacy"):
+            build.validate(self.lock, self.plan)
+
+    def test_official_files_protected(self):
+        n = next(iter(self.lock["stock_resources"]))
+        self.lock["generated"][n] = "0" * 64
+        with self.assertRaisesRegex(ValueError, "conflicting"):
+            build.validate(self.lock, self.plan)
+
+    def test_stock_gate(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            z = Path(tmp) / "demo.zip"
+            with ZipFile(z, "x") as apk:
+                apk.writestr("font", b"original")
+            with ZipFile(z) as apk:
+                for name in ("font", "missing"):
+                    with self.assertRaisesRegex(ValueError, "resource mismatch"):
+                        build.check_stock({"stock_resources": {name: build.sha(b"changed")}}, apk)
+
+    def test_premerge_output(self):
+        with self.assertRaisesRegex(ValueError, "pre-merge output"):
+            build.assemble(self.lock, None, None, None, Path("candidate.apk"))
+
+    def test_existing_tool(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "r8.jar").write_bytes(b"example")
+            fetch(root, "r8.jar", build.sha(b"example"))
+            with self.assertRaisesRegex(ValueError, "SHA-256 mismatch"):
+                fetch(root, "r8.jar", "0" * 64)
+            self.assertEqual((root / "r8.jar").read_bytes(), b"example")
+
+    def test_forward_patch(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            subprocess.run(["git", "init", "--quiet", "--object-format=sha1"], cwd=d, check=True)
+            for before, after in [(b"text\n", b"updated\n"), (b"\x00\xff", b"\x00\x01"),
+                                  (b"\x00x" * 5000, b"\x00x" * 4999 + b"ab")]:
+                patch = difference(before, after)
+                self.assertEqual(build.apply_patch(d, before, patch), after)
+                with self.assertRaises(ValueError):
+                    build.apply_patch(d, before, patch + patch)
 
     def test_index_policy(self):
         for name in ("src/test.jar", "tests/mock/a.apk", "private.zip", "logs/demo.txt", "src/Port.java"):
@@ -46,27 +97,30 @@ class Guards(unittest.TestCase):
             self.assertIsNotNone(audit("README.md", "100644", value))
         self.assertIsNotNone(audit("README.md", "120000", b"elsewhere"))
         self.assertIsNone(audit("README.md", "100644", b"example"))
+        n = "vendor/api/a.jar"
+        approved = {n: build.sha(b"\0")}
+        self.assertIsNotNone(audit(n, "100644", b"\0"))
+        self.assertIsNone(audit(n, "100644", b"\0", approved=approved))
+        self.assertIsNotNone(audit(n, "100644", b"\1", approved=approved))
 
     def test_fake_release(self):
         # Three short synthetic members exercise all origins without proprietary files.
         with tempfile.TemporaryDirectory() as d:
             tmp = Path(d)
-            rows = [[n, [1980, 1, 1, 0, 0, 0], 0, 0, 0, 20, 20] for n in ("a", "b", "c")]
             with ZipFile(tmp / "stock", "w") as z:
                 z.writestr("a", b"1")
-            with ZipFile(tmp / "bundle", "w") as z:
-                z.writestr("layout.json", json.dumps(rows))
-                z.writestr("b", b"2")
-            from zipfile import ZipInfo
             with ZipFile(tmp / "ref", "w") as z:
                 for name, data in zip("abc", [b"1", b"2", b"3"]):
-                    z.writestr(ZipInfo(name), data)
-            lock = dict(fixed={"b": build.sha(b"2")}, generated={"c": build.sha(b"3")},
+                    item = ZipInfo(name)
+                    item.create_system = 0
+                    z.writestr(item, data)
+            meta = {n: [[1980, 1, 1, 0, 0, 0], 0, 0, 0, 20, 20] for n in "abc"}
+            lock = dict(vendor={"b": {"sha256": build.sha(b"2")}}, generated={"c": build.sha(b"3")},
+                        metadata=meta, tail=["c"], omit=[], patches={}, stock_resources={"a": build.sha(b"1")},
+                        unsigned_bytes=(tmp / "ref").stat().st_size,
                         members=3, official_members=1, unsigned_sha256=build.digest(tmp / "ref"))
-            with ZipFile(tmp / "stock") as stock, ZipFile(tmp / "bundle") as external:
-                build.pack(lock, stock, external, {"c": b"3"}, tmp / "out")
+            with ZipFile(tmp / "stock") as stock:
+                build.pack(lock, stock, {"b": b"2", "c": b"3"}, tmp / "out")
                 self.assertEqual((tmp / "out").read_bytes(), (tmp / "ref").read_bytes())
-                wrong = copy.deepcopy(lock)
-                wrong["fixed"]["b"] = "0" * 64
                 with self.assertRaisesRegex(ValueError, "component mismatch"):
-                    build.pack(wrong, stock, external, {"c": b"3"}, tmp / "bad")
+                    build.pack(lock, stock, {"b": b"0", "c": b"3"}, tmp / "bad")

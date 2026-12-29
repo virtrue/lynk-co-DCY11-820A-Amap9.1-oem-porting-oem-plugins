@@ -1,4 +1,6 @@
-"""Check the Git index, including files staged with git add --force."""
+"""Audit the Git index, including forced additions and the exact vendor payload."""
+from hashlib import sha256
+import json
 from pathlib import Path
 import re
 import subprocess
@@ -9,10 +11,8 @@ FILES = {
     ".gitattributes", ".gitignore", ".github/workflows/test.yml", "README.md",
     "CONTRIBUTING.md", "NOTICE.md", "LICENSE", "build.py", "requirements.txt",
     "release.json", "modules.json", "lib/speed_text.py", "tools/check_public.py",
-    "tests/test_build.py", "docs/REPRODUCIBILITY.md",
+    "tests/test_build.py", "docs/REPRODUCIBILITY.md", "tools/fetch_tools.py", "tools/make_patch.py",
 }
-SOURCES = {"BuildFlag", "Dcy91Injector", "AccObserve", "AccPower", "Map5Route", "Map6Volume", "DcySpeed"}
-FILES.update(f"src/{s}.java" for s in SOURCES)
 PATTERNS = {
     "credential": r"-----BEGIN [A-Z ]*PRIVATE KEY-----|(?:gh[pousr]_|github_pat_)[A-Za-z0-9_]{24,}"
                   r"|(?:password|ksPass|storepass|api[_-]?key|access[_-]?token)\s*[:=]\s*['\"]?\S{5,}",
@@ -22,9 +22,21 @@ PATTERNS = {
 }
 
 
-def audit(name, mode, data):
-    if mode != "100644" or (name not in FILES and not re.fullmatch(
-            r"tests/(?:vehicle|storage|bridge|mock)/(?:[\w]+/)*[\w]+\.java", name)):
+def audit(name, mode, data, sources=(), approved=None):
+    if mode != "100644":
+        return "unexpected file mode"
+    if approved and name in approved:
+        if sha256(data).hexdigest() != approved[name]:
+            return "unapproved content"
+        if name.startswith("vendor/"):
+            return None
+        if not data.startswith(b"diff --git a/original b/original\n"):
+            return "unrecognized patch"
+        if name == "patches/ProjConfig.json.patch":
+            # The context line names the application's ordinary runtime log directory.
+            data = data.replace(b'"/sdcard' b'/amapauto9/Log/"', b'""')
+    elif name not in FILES and name not in sources and not re.fullmatch(
+            r"tests/(?:vehicle|storage|bridge|mock)/(?:[\w]+/)*[\w]+\.java", name):
         return "unexpected file or mode"
     if b"\x00" in data or len(data) > 128 * 1024:
         return "binary or oversized input"
@@ -46,16 +58,33 @@ def main():
     entries = git("ls-files", "--stage", "-z").split(b"\x00")[:-1]
     if not entries:
         sys.exit("empty Git index")
+    lock = json.loads(git("show", ":release.json"))
+    plan = json.loads(git("show", ":modules.json"))
+    sources = {p for item in plan for p in item["source"]
+               if re.fullmatch(r"(src|stubs)/(?:\w+/)*\w+\.java", p)}
+    approved = {}
+    for group, prefix, count in (("vendor", r"vendor/(?:api|panel|host)/[\w.-]+\.(?:dex|arsc|xml|so|jar)", 14),
+                                 ("patches", r"patches/[\w.-]+\.patch", 11)):
+        items = lock[group].values()
+        if len(items) != count or any(not re.fullmatch(prefix, e["file"]) for e in items):
+            sys.exit("unexpected " + group + " inventory")
+        approved.update({e["file"]: e["sha256"] for e in items})
+    if len(approved) != 25 or len(sources) != 60:
+        sys.exit("invalid source or component count")
+    required = sources | set(approved) | {"LICENSE", "NOTICE.md", "build.py", "lib/speed_text.py"}
     errors = []
     for entry in entries:
         meta, path = entry.decode("utf8").split("\t", 1)
         mode, oid, stage = meta.split()
-        issue = "unmerged input" if stage != "0" else audit(path, mode, git("cat-file", "blob", oid))
+        required.discard(path)
+        issue = "unmerged input" if stage != "0" else audit(
+            path, mode, git("cat-file", "blob", oid), sources, approved)
         if issue:
             errors.append(f"{path}: {issue}")
+    errors.extend("missing: " + path for path in sorted(required))
     if errors:
         sys.exit("\n".join(errors))
-    print(f"PASS {len(entries)} indexed files: paths, modes, text and exposure checks")
+    print(f"PASS {len(entries)} indexed files: paths, modes, sources, vendor and patch hashes")
 
 
 if __name__ == "__main__":
