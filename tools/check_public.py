@@ -63,6 +63,10 @@ def main():
     plan = json.loads(git("show", ":modules.json"))
     sources = {p for item in plan for p in item["source"]
                if re.fullmatch(r"(src|stubs)/(?:\w+/)*\w+\.java", p)}
+    handbook = {f'docs/modules/{m["id"]}.md' for m in plan if re.fullmatch(r"[a-z0-9-]+", m["id"])}
+    if len(handbook) != len(plan):
+        sys.exit("invalid or duplicate module ID")
+    handbook.add("docs/modules/README.md")
     approved = {}
     for group, prefix, count in (("vendor", r"vendor/(?:api|panel|host)/[\w.-]+\.(?:dex|arsc|xml|so|jar)", 14),
                                  ("patches", r"patches/[\w.-]+\.patch", 11)):
@@ -76,14 +80,15 @@ def main():
     if companion["file"] != COMPANION or companion["targetPackage"] != lock["package"]:
         sys.exit("unexpected companion APK or map package")
     approved[COMPANION] = companion["sha256"]
-    required = sources | set(approved) | {"LICENSE", "NOTICE.md", "build.py", "lib/speed_text.py"}
+    reviewed = sources | handbook
+    required = reviewed | set(approved) | {"README.md", "LICENSE", "NOTICE.md", "build.py", "lib/speed_text.py"}
     errors = []
     for entry in entries:
         meta, path = entry.decode("utf8").split("\t", 1)
         mode, oid, stage = meta.split()
         required.discard(path)
         issue = "unmerged input" if stage != "0" else audit(
-            path, mode, git("cat-file", "blob", oid), sources, approved)
+            path, mode, git("cat-file", "blob", oid), reviewed, approved)
         if issue:
             errors.append(f"{path}: {issue}")
     errors.extend("missing: " + path for path in sorted(required))

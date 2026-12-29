@@ -12,7 +12,16 @@
 
 `stage=pre-merge`。此分支保留对照版本的应用清单，专门核验资源切换。原 `v0.9.69` 包含旧资源，摘要与本表不同。本分支没有纳入待验的音频改动，也没有生成新版本号。
 
-验证文件含 1,692 个成员：1,665 个直接读取自官方包，14 个来自仓库中的成品，11 个应用单向补丁，2 个现场生成。用户需要提供的唯一应用输入为表中指定的官方 APK。编译工具可独立下载。`build.py` 全程离线。
+**用户只需提供上表指定的官方 APK。** 编译工具可独立下载，`build.py` 全程离线运行。无需旧版地图 APK、社区包或投屏服务 APK。
+
+验证文件共 1,692 个成员，来源如下：
+
+| 来源 | 数量 | 构建方式 |
+|---|---:|---|
+| 官方 APK | 1,665 | 直接沿用，包括 13 个恢复的官方资源。 |
+| 随仓库提供的文件 | 14 | [共存宿主](../vendor/host/) 6 件、[仪表插件和资源](../vendor/panel/) 6 件、[车机接口](../vendor/api/) 2 件。脚本校验后直接使用。 |
+| [配置与界面补丁](../patches/) | 11 | 对指定的官方成员逐个应用补丁。多个功能会共同影响同一文件，详见[模块手册](modules/README.md)。 |
+| 本次构建生成 | 2 | 编译车型代码生成 `classes4.dex`，基于官方原生库生成 `libautonavi.so`。 |
 
 ## 环境
 
@@ -25,7 +34,7 @@ python -B build.py check --official ../official.apk --inputs ../inputs
 python -B build.py verify-speed --official ../official.apk
 ```
 
-前两步需要联网，已有依赖时可跳过。`fetch_tools.py` 只读取下列两个 Maven 地址，按[版本清单](../release.json)核对 SHA-256，遇到同名异版文件即停止。离线时可将同一构件按表中名称放入 `../inputs`。`check` 验证官方包、编译库、成品及补丁；`verify-speed` 仅需官方 APK 和 [Python 依赖](../requirements.txt)，在内存中核验车速显示库。
+前两步需要联网，已有依赖时可跳过。`fetch_tools.py` 只读取下列两个 Maven 地址，按[版本清单](../release.json)核对 SHA-256，遇到同名异版文件即停止。离线时可将同一构件按表中名称放入 `../inputs`。`check` 验证官方包、编译库、仓库内组件及补丁；`verify-speed` 仅需官方 APK 和 [Python 依赖](../requirements.txt)，在内存中核验车速显示库。
 
 | 文件 | 构件来源 |
 |---|---|
@@ -57,7 +66,7 @@ python -B build.py verify-stock ../out/stock.unsigned.zip
 | 字体 | `libcmb_font_cn.so` 及 `AmapNumber-Bold.ttf`、`Oswald-Regular.ttf`、`Roboto-Bold.ttf`、`Roboto-Regular.ttf`、`icomoon.ttf`。检查中文、数字、图标。 |
 | 图片 | `nvzhongyin.png` 及小窗关闭按钮 `normal`、`pressed` 两态。检查头像、触控区和按压反馈。 |
 
-`libCommon.so` 对应路口进度补丁，与 `libcmb_Common.so` 的公共资源用途不同。保留前者的适配。构建成品与补丁的范围见 [NOTICE](../NOTICE.md)。维护单个已授权补丁时，在仓库外生成并复核，再更新对应摘要：
+`libCommon.so` 对应[路口进度补丁](modules/progress.md)，与 `libcmb_Common.so` 的公共资源用途不同。保留前者的适配。组件与补丁的来源见 [NOTICE](../NOTICE.md)。维护单个已授权补丁时，在仓库外生成并复核，再更新对应摘要：
 
 ```sh
 python -B tools/make_patch.py ../official.apk assets/ProjConfig.json ../updated.json ../new.patch

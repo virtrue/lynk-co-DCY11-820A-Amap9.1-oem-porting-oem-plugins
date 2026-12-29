@@ -1,4 +1,5 @@
 from pathlib import Path
+import re
 import subprocess
 import tempfile
 import unittest
@@ -29,6 +30,38 @@ class Guards(unittest.TestCase):
         self.plan[0]["requires"] = [self.plan[-1]["id"]]
         with self.assertRaisesRegex(ValueError, "dependency"):
             build.validate(self.lock, self.plan)
+
+    def test_module_handbook(self):
+        folder = build.ROOT / "docs/modules"
+        index = (folder / "README.md").read_text("utf8")
+        listing = re.findall(r"^\| \[[^]]+\]\(([\w-]+)\.md\) \| `([\w-]+)` \|$", index, re.M)
+        self.assertCountEqual(listing, [(m["id"], m["id"]) for m in self.plan])
+        for module in self.plan:
+            page = (folder / (module["id"] + ".md")).read_text("utf8")
+            with self.subTest(module=module["id"]):
+                self.assertIn("`" + module["id"] + "`", page.splitlines()[0])
+                for heading in ("用途", "相关实现", "验收", "回退注意事项"):
+                    self.assertIn("## " + heading + "\n", page)
+                for dependency in module["requires"]:
+                    self.assertIn(f"({dependency}.md)", page)
+                for source in module["source"]:
+                    if not source.startswith("stubs/"):
+                        self.assertIn(f"(../../{source})", page)
+
+    def test_document_links(self):
+        root = build.ROOT
+        for doc in [*root.glob("*.md"), *(root / "docs").rglob("*.md")]:
+            for url in re.findall(r"\]\(([^)]+)\)", doc.read_text("utf8")):
+                if url.startswith("https://"):
+                    continue
+                filename, _, fragment = url.partition("#")
+                target = (doc.parent / filename).resolve() if filename else doc
+                with self.subTest(document=doc.name, link=url):
+                    self.assertTrue(target.is_relative_to(root) and target.exists())
+                    if fragment:
+                        headings = re.findall(r"^#+ (.+)$", target.read_text("utf8"), re.M)
+                        anchors = [re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-") for h in headings]
+                        self.assertIn(fragment, anchors)
 
     def test_companion(self):
         plugin = self.lock["companion"]
