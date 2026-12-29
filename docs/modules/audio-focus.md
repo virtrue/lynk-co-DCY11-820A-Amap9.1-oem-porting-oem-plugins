@@ -2,6 +2,10 @@
 
 [模块目录](README.md) · [项目首页](../../README.md)
 
+> **最近更新时间**：2026-11-29 · [日期说明](README.md#更新日期说明)
+>
+> **最后更新功能**：共存播报改为请求允许媒体短暂压低的瞬时焦点。
+
 ## 用途
 
 `requestFocus` 将共存模式的内部提示值映射为 Android 短时焦点 `AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK`，允许媒体在导航播报期间压低。

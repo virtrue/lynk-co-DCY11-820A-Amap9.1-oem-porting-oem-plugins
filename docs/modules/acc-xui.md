@@ -2,6 +2,10 @@
 
 [模块目录](README.md) · [项目首页](../../README.md)
 
+> **最近更新时间**：2026-12-28（合入） · [日期说明](README.md#更新日期说明)
+>
+> **最后更新功能**：将 XUI 电源观察者的注册返回类型改为布尔值，注销声明不变。
+
 ## 用途
 
 将 XUI `IDashboard` 的 `attachVehicleACCStatusObserver` 声明为布尔返回值。此处只维护编译接口。

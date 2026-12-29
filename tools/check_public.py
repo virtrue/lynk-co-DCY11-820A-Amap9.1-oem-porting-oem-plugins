@@ -9,10 +9,11 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 COMPANION = "plugins/naviservice-v4.1.apk"
 FILES = {
-    ".gitattributes", ".gitignore", ".github/workflows/test.yml", "README.md",
+    ".gitattributes", ".gitignore", ".github/workflows/test.yml", "README.md", "CHANGELOG.md",
     "CONTRIBUTING.md", "NOTICE.md", "LICENSE", "build.py", "requirements.txt",
     "release.json", "modules.json", "lib/speed_text.py", "tools/check_public.py",
     "tests/test_build.py", "docs/REPRODUCIBILITY.md", "tools/fetch_tools.py", "tools/make_patch.py",
+    "tools/sync_updates.py",
 }
 PATTERNS = {
     "credential": r"-----BEGIN [A-Z ]*PRIVATE KEY-----|(?:gh[pousr]_|github_pat_)[A-Za-z0-9_]{24,}"
@@ -81,7 +82,8 @@ def main():
         sys.exit("unexpected companion APK or map package")
     approved[COMPANION] = companion["sha256"]
     reviewed = sources | handbook
-    required = reviewed | set(approved) | {"README.md", "LICENSE", "NOTICE.md", "build.py", "lib/speed_text.py"}
+    required = reviewed | set(approved) | {"README.md", "CHANGELOG.md", "LICENSE", "NOTICE.md",
+                                           "build.py", "lib/speed_text.py", "tools/sync_updates.py"}
     errors = []
     for entry in entries:
         meta, path = entry.decode("utf8").split("\t", 1)

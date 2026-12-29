@@ -9,6 +9,7 @@ import build
 from tools.check_public import COMPANION, audit
 from tools.fetch_tools import fetch
 from tools.make_patch import difference
+from tools.sync_updates import summaries
 
 
 class Guards(unittest.TestCase):
@@ -33,13 +34,14 @@ class Guards(unittest.TestCase):
 
     def test_module_handbook(self):
         folder = build.ROOT / "docs/modules"
-        index = (folder / "README.md").read_text("utf8")
-        listing = re.findall(r"^\| \[[^]]+\]\(([\w-]+)\.md\) \| `([\w-]+)` \|$", index, re.M)
-        self.assertCountEqual(listing, [(m["id"], m["id"]) for m in self.plan])
+        updates = summaries()
+        self.assertCountEqual(updates, [m["id"] for m in self.plan])
         for module in self.plan:
             page = (folder / (module["id"] + ".md")).read_text("utf8")
             with self.subTest(module=module["id"]):
                 self.assertIn("`" + module["id"] + "`", page.splitlines()[0])
+                self.assertEqual(page.count("**最近更新时间**"), 1)
+                self.assertIn(updates[module["id"]] + "## 用途\n", page)
                 for heading in ("用途", "相关实现", "验收", "回退注意事项"):
                     self.assertIn("## " + heading + "\n", page)
                 for dependency in module["requires"]:
@@ -47,6 +49,12 @@ class Guards(unittest.TestCase):
                 for source in module["source"]:
                     if not source.startswith("stubs/"):
                         self.assertIn(f"(../../{source})", page)
+
+    def test_changelog(self):
+        changelog = (build.ROOT / "CHANGELOG.md").read_text("utf8")
+        self.assertIn("(CHANGELOG.md)", (build.ROOT / "README.md").read_text("utf8"))
+        self.assertIn(self.lock["unsigned_sha256"], changelog)
+        self.assertIn(f'{self.lock["members"]:,}', changelog)
 
     def test_document_links(self):
         root = build.ROOT

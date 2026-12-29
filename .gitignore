@@ -4,6 +4,7 @@
 !/.gitattributes
 !/.github/
 !/README.md
+!/CHANGELOG.md
 !/NOTICE.md
 !/CONTRIBUTING.md
 !/LICENSE
