@@ -85,6 +85,14 @@ class Guards(unittest.TestCase):
                                ("docs/modules/README.md", "../SIGNING_AND_PERMISSIONS.md")):
             self.assertIn(link, (build.ROOT / filename).read_text("utf8"))
 
+    def test_rollback_doc(self):
+        text = (build.ROOT / "docs/ROLLBACK.md").read_text("utf8")
+        for package in ("com.autonavi.amapautp.yh", "ecarx.naviservice", "com.autonavi.amapauto"):
+            self.assertIn(package, text)
+        for warning in ("车辆停稳并挂 P 挡", "卸载应用会删除该应用的私有数据和设置", "不要在未确认时删除共享地图目录"):
+            self.assertIn(warning, text)
+        self.assertIn("docs/ROLLBACK.md", (build.ROOT / "README.md").read_text("utf8"))
+
     def test_public_signing_keys(self):
         self.assertEqual(len(SIGNING), 2)
         for name, expected in SIGNING.items():

@@ -18,7 +18,7 @@ FILES = {
     "release.json", "modules.json", "lib/speed_text.py", "tools/check_public.py",
     "tests/test_build.py", "docs/REPRODUCIBILITY.md", "tools/fetch_tools.py", "tools/make_patch.py",
     "tools/sync_updates.py",
-    "docs/SIGNING_AND_PERMISSIONS.md", "docs/signing/README.md",
+    "docs/SIGNING_AND_PERMISSIONS.md", "docs/signing/README.md", "docs/ROLLBACK.md",
 }
 PATTERNS = {
     "credential": r"-----BEGIN [A-Z ]*PRIVATE KEY-----|(?:gh[pousr]_|github_pat_)[A-Za-z0-9_]{24,}"
