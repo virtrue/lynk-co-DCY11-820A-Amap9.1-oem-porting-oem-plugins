@@ -20,7 +20,19 @@
 | A · 旧测试证书 | `a40da80a59d170caa950cf15c18c454d47a39b26989d8b640ecd745ba71bf5dc` |
 | B · AOSP platform 测试证书 | `c8a2e9bccf597c2fb6dc66bee293fc13f2fc47ec77bc6b2b0d52c11f51192ab8` |
 
-证书 B 与 AOSP 公开测试证书一致，不能用来证明发布者身份，也不能推定任意车机都会信任它。核对下载件时还应比较[APK 文件 SHA-256](../CHANGELOG.md#文件对照)和 [v4.1 文件摘要](../README.md#配套使用投屏插件-v41)。仓库不提供签名私钥。
+证书 B 与 AOSP 公开测试证书一致，不能用来证明发布者身份，也不能推定任意车机都会信任它。核对下载件时还应比较[APK 文件 SHA-256](../CHANGELOG.md#文件对照)和 [v4.1 文件摘要](../README.md#配套使用投屏插件-v41)。仓库不内置签名私钥；对应的 AOSP 官方公开测试密钥见下节。
+
+## AOSP 公开测试密钥
+
+`0.9.69` 地图和 v4.1 服务使用的证书 B，来自 AOSP 的 platform 公开测试密钥。可直接从 Google 官方 Android 源码仓库获取：
+
+- [platform.x509.pem · 签名证书](https://android.googlesource.com/platform/build/+/refs/tags/android-9.0.0_r1/target/product/security/platform.x509.pem)
+- [platform.pk8 · PKCS#8 私钥](https://android.googlesource.com/platform/build/+/refs/tags/android-9.0.0_r1/target/product/security/platform.pk8)
+- [AOSP 密钥目录](https://android.googlesource.com/platform/build/+/refs/tags/android-9.0.0_r1/target/product/security/)
+
+2026-12-30 已从上述官方地址只读下载并核对：证书 DER SHA-256 为 `c8a2e9bccf597c2fb6dc66bee293fc13f2fc47ec77bc6b2b0d52c11f51192ab8`，与项目证书完全一致；该私钥与证书的公钥匹配。Gitiles 页面提供原文文件，使用页面中的 `TXT` 链接可取得 Base64 内容，解码后即为 PEM 证书或 DER 格式的 PKCS#8 私钥。
+
+**这是公开测试密钥，不是保密凭据，也不是正式发行证书。** 任何人都可以用它签名，因此签名成功不能证明 APK 来自本项目，更不能证明发布者身份。它仅用于与既有测试环境保持签名一致；正式分发应另行规划密钥管理与发布身份。
 
 ## 12 月 29 日的变更
 
