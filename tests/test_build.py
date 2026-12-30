@@ -6,7 +6,7 @@ import unittest
 from zipfile import ZipFile, ZipInfo
 
 import build
-from tools.check_public import COMPANION, audit
+from tools.check_public import COMPANION, SIGNING, audit
 from tools.fetch_tools import fetch
 from tools.make_patch import difference
 from tools.sync_updates import summaries
@@ -84,6 +84,15 @@ class Guards(unittest.TestCase):
                                ("CHANGELOG.md", "docs/SIGNING_AND_PERMISSIONS.md"),
                                ("docs/modules/README.md", "../SIGNING_AND_PERMISSIONS.md")):
             self.assertIn(link, (build.ROOT / filename).read_text("utf8"))
+
+    def test_public_signing_keys(self):
+        self.assertEqual(len(SIGNING), 2)
+        for name, expected in SIGNING.items():
+            with self.subTest(file=name):
+                data = (build.ROOT / name).read_bytes()
+                self.assertEqual(build.digest(build.ROOT / name), expected)
+                self.assertIsNone(audit(name, "100644", data, approved=SIGNING))
+                self.assertIsNotNone(audit(name, "100644", b"changed", approved=SIGNING))
 
     def test_companion(self):
         plugin = self.lock["companion"]

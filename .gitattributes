@@ -2,6 +2,8 @@
 *.java text eol=lf
 *.py text eol=lf
 *.json text eol=lf
+docs/signing/*.pem text eol=lf
+docs/signing/*.pk8 binary
 vendor/** binary
 plugins/naviservice-v4.1.apk binary
 patches/** -text -whitespace

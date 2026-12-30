@@ -8,13 +8,17 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 COMPANION = "plugins/naviservice-v4.1.apk"
+SIGNING = {
+    "docs/signing/aosp-platform.x509.pem": "9837de028f460c35cc8d3fa45f14eecce30f6fbfe4b93d399aef1acb80c20d14",
+    "docs/signing/aosp-platform.pk8": "1ad8ef556870edb70f69a9d3c112544c07de5162ba440d84d33f8bb0c5962875",
+}
 FILES = {
     ".gitattributes", ".gitignore", ".github/workflows/test.yml", "README.md", "CHANGELOG.md",
     "CONTRIBUTING.md", "NOTICE.md", "LICENSE", "build.py", "requirements.txt",
     "release.json", "modules.json", "lib/speed_text.py", "tools/check_public.py",
     "tests/test_build.py", "docs/REPRODUCIBILITY.md", "tools/fetch_tools.py", "tools/make_patch.py",
     "tools/sync_updates.py",
-    "docs/SIGNING_AND_PERMISSIONS.md",
+    "docs/SIGNING_AND_PERMISSIONS.md", "docs/signing/README.md",
 }
 PATTERNS = {
     "credential": r"-----BEGIN [A-Z ]*PRIVATE KEY-----|(?:gh[pousr]_|github_pat_)[A-Za-z0-9_]{24,}"
@@ -31,7 +35,7 @@ def audit(name, mode, data, sources=(), approved=None):
     if approved and name in approved:
         if sha256(data).hexdigest() != approved[name]:
             return "unapproved content"
-        if name.startswith("vendor/") or name == COMPANION:
+        if name.startswith("vendor/") or name == COMPANION or name in SIGNING:
             return None
         if not data.startswith(b"diff --git a/original b/original\n"):
             return "unrecognized patch"
@@ -82,6 +86,7 @@ def main():
     if companion["file"] != COMPANION or companion["targetPackage"] != lock["package"]:
         sys.exit("unexpected companion APK or map package")
     approved[COMPANION] = companion["sha256"]
+    approved.update(SIGNING)
     reviewed = sources | handbook
     required = reviewed | set(approved) | {"README.md", "CHANGELOG.md", "LICENSE", "NOTICE.md",
                                            "build.py", "lib/speed_text.py", "tools/sync_updates.py",

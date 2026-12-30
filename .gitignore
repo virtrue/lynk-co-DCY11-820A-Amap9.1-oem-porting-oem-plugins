@@ -37,8 +37,10 @@ __pycache__/
 *.jks
 *.keystore
 *.pem
+!/docs/signing/aosp-platform.x509.pem
 *.p12
 *.pk8
+!/docs/signing/aosp-platform.pk8
 .env*
 local.properties
 vendor/**/*
