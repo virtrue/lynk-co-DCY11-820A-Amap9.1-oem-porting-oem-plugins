@@ -14,6 +14,7 @@ FILES = {
     "release.json", "modules.json", "lib/speed_text.py", "tools/check_public.py",
     "tests/test_build.py", "docs/REPRODUCIBILITY.md", "tools/fetch_tools.py", "tools/make_patch.py",
     "tools/sync_updates.py",
+    "docs/SIGNING_AND_PERMISSIONS.md",
 }
 PATTERNS = {
     "credential": r"-----BEGIN [A-Z ]*PRIVATE KEY-----|(?:gh[pousr]_|github_pat_)[A-Za-z0-9_]{24,}"
@@ -83,7 +84,8 @@ def main():
     approved[COMPANION] = companion["sha256"]
     reviewed = sources | handbook
     required = reviewed | set(approved) | {"README.md", "CHANGELOG.md", "LICENSE", "NOTICE.md",
-                                           "build.py", "lib/speed_text.py", "tools/sync_updates.py"}
+                                           "build.py", "lib/speed_text.py", "tools/sync_updates.py",
+                                           "docs/SIGNING_AND_PERMISSIONS.md"}
     errors = []
     for entry in entries:
         meta, path = entry.decode("utf8").split("\t", 1)

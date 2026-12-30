@@ -10,6 +10,8 @@
 
 通过 Android 车机音频服务接入导航音量组、播放属性、音量回调和焦点请求。`ensureCar` 在需要时建立连接。
 
+2026-12-29 的[宿主签名与权限补全](../SIGNING_AND_PERMISSIONS.md#实际授权与功能边界)使当日对照包取得两项车载权限，音量服务连接并读到音量组。该变化不改本模块的接口实现日期；实际调档、滑条和媒体恢复另行验收。
+
 ## 相关实现
 
 - 源码：[`JILI_AndroidO_InteractionImpl.java`](../../src/JILI_AndroidO_InteractionImpl.java)

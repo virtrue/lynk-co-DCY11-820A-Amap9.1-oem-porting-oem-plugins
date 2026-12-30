@@ -74,4 +74,6 @@ python -B tools/make_patch.py ../official.apk assets/ProjConfig.json ../updated.
 
 ## 签名边界
 
+完整的历史证书对照、权限声明与实车授权边界见[APK 签名、证书与权限](SIGNING_AND_PERMISSIONS.md)。本分支核验的是未签名地图内容，不复现 APK 签名或车机授予权限的过程。
+
 归档对照包的证书 DER SHA-256 为 `c8a2e9bccf597c2fb6dc66bee293fc13f2fc47ec77bc6b2b0d52c11f51192ab8`，与 [AOSP platform 测试证书](https://android.googlesource.com/platform/build/+/refs/tags/android-9.0.0_r1/target/product/security/platform.x509.pem)一致。可用 Android SDK 的 `apksigner verify --verbose --print-certs` 检查本地归档。公开测试证书无法证明发布者身份，详见 [Android 签名说明](https://source.android.com/docs/core/ota/sign_builds)。此分支不读取签名私钥、不签名、不安装。正式合并后还需分别核验签名、对齐、平台授权和实际车机行为。

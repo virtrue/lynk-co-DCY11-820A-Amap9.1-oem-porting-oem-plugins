@@ -71,6 +71,20 @@ class Guards(unittest.TestCase):
                         anchors = [re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-") for h in headings]
                         self.assertIn(fragment, anchors)
 
+    def test_signing_and_permissions_doc(self):
+        text = (build.ROOT / "docs/SIGNING_AND_PERMISSIONS.md").read_text("utf8")
+        requested = re.findall(
+            r"^.+\| (.+) \|$", text.split("### 沿用的 25 项权限\n")[1].split("## 实际授权")[0], re.M)
+        retained = re.findall(r"`((?:android\.permission\.|com\.autonavi\.)[^`]+)`", "\n".join(requested))
+        self.assertEqual(len(retained), 25)
+        self.assertEqual(len(set(retained)), 25)
+        for permission in ("CAR_CONTROL_AUDIO_VOLUME", "CAR_VENDOR_EXTENSION", "CAMERA", "RECORD_AUDIO"):
+            self.assertIn(permission, text)
+        for filename, link in (("README.md", "docs/SIGNING_AND_PERMISSIONS.md"),
+                               ("CHANGELOG.md", "docs/SIGNING_AND_PERMISSIONS.md"),
+                               ("docs/modules/README.md", "../SIGNING_AND_PERMISSIONS.md")):
+            self.assertIn(link, (build.ROOT / filename).read_text("utf8"))
+
     def test_companion(self):
         plugin = self.lock["companion"]
         self.assertEqual(plugin["file"], COMPANION)
