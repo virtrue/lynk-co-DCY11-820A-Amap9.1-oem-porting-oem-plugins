@@ -1,0 +1,27 @@
+{
+  "baseline": "DCY11 A 0.9.69 ARMv7 HSL 1.1",
+  "config": {
+    "id": "fc-dcy11-pos-func",
+    "requires": ["fc-position", "fusion", "dr-feedback"],
+    "conflicts": ["fusion-stock", "mount", "dr-speed", "dr-trace", "window"],
+    "file": "fc-dcy11-pos-func.keys.json",
+    "before": "d00714bab36c59f98fc935fe2230c587daf147dc91695f022ccceb0ad19fa8a2",
+    "after": "baaa45714e03bf4f2a1142763ec0e76733ba332a82f7cb997bea002b91bc9870",
+    "size": 24256
+  },
+  "fix2": {
+    "id": "dcy-recovery-point",
+    "requires": ["fc-dcy11-pos-func", "legacy-scale"],
+    "before": "c3d8fb7c5ddc74a7220a1ba993cb7af2eb7cb0806e45c3a8ef372d04a65c5b46",
+    "after": "cb1f5cb1f5a732fc0f4083b24a4af45aea31904ab2816a7e1560feff1bee61a1",
+    "size": 7513036
+  },
+  "fix3b": {
+    "id": "dcy-tunnel-point",
+    "before_size": 7513036,
+    "requires": ["dcy-recovery-point"],
+    "before": "cb1f5cb1f5a732fc0f4083b24a4af45aea31904ab2816a7e1560feff1bee61a1",
+    "after": "1cd3928812eb9193ba0d09684f2783d13f05fc78b4dcbd2a6bece181adfb230a",
+    "size": 7517132
+  }
+}

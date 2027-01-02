@@ -19,6 +19,9 @@ FILES = {
     "tests/test_build.py", "docs/REPRODUCIBILITY.md", "tools/fetch_tools.py", "tools/make_patch.py",
     "tools/sync_updates.py",
     "docs/SIGNING_AND_PERMISSIONS.md", "docs/signing/README.md", "docs/ROLLBACK.md",
+    "docs/P07.md", "docs/P07-usage.md", "tools/p07.py", "tests/test_p07.py",
+    "lib/p07/__init__.py", "lib/p07/recovery_point.py", "lib/p07/tunnel_point.py",
+    "patches/p07/fc-dcy11-pos-func.keys.json", "patches/p07/modules.json",
 }
 PATTERNS = {
     "credential": r"-----BEGIN [A-Z ]*PRIVATE KEY-----|(?:gh[pousr]_|github_pat_)[A-Za-z0-9_]{24,}"
